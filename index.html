@@ -1,0 +1,1889 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>استراتيجية النمو الرقمي والتسويق الإلكتروني | AQ21 Store &amp; KAAF Group</title>
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Google Fonts: Cairo & IBM Plex Sans Arabic -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- FontAwesome 6 Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        kaaf: {
+                            navy: '#040D1A',
+                            navyDeep: '#020710',
+                            blue: '#0A4C86',
+                            blueLight: '#1C75C8',
+                            blueDeep: '#05233E',
+                            slate: '#0A182E',
+                            cardBg: '#0E2240',
+                            border: '#1D3B66',
+                            gold: '#D4AF37',
+                            goldLight: '#F6DF90',
+                            amber: '#E59F24',
+                            cyan: '#06B6D4',
+                            cyanLight: '#67E8F9',
+                            emerald: '#10B981',
+                            emeraldLight: '#6EE7B7',
+                            purple: '#7C3AED',
+                            purpleLight: '#A78BFA',
+                            rose: '#E11D48',
+                            roseLight: '#FB7185'
+                        }
+                    },
+                    fontFamily: {
+                        cairo: ['Cairo', 'sans-serif'],
+                        ibm: ['IBM Plex Sans Arabic', 'sans-serif']
+                    },
+                    boxShadow: {
+                        'glow-gold': '0 0 42px -10px rgba(212, 175, 55, 0.55)',
+                        'glow-blue': '0 0 42px -10px rgba(28, 117, 200, 0.6)',
+                        'glow-cyan': '0 0 42px -10px rgba(6, 182, 212, 0.5)',
+                        'glow-emerald': '0 0 42px -10px rgba(16, 185, 129, 0.5)',
+                        'web-card': '0 22px 45px -15px rgba(0, 0, 0, 0.88), 0 0 0 1px rgba(255, 255, 255, 0.08)'
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            font-family: 'Cairo', 'IBM Plex Sans Arabic', sans-serif;
+            background-color: #020710;
+            color: #F1F5F9;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Fullscreen Interactive Canvas */
+        #interactive-bg-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            z-index: 0;
+            pointer-events: none;
+            opacity: 0.85;
+        }
+
+        /* Ambient Orbs */
+        .ambient-orb {
+            position: fixed;
+            border-radius: 50%;
+            filter: blur(125px);
+            z-index: 0;
+            pointer-events: none;
+            opacity: 0.22;
+            animation: orb-drift 20s ease-in-out infinite alternate;
+        }
+
+        @keyframes orb-drift {
+            0% { transform: translate(0px, 0px) scale(1); }
+            50% { transform: translate(35px, -25px) scale(1.07); }
+            100% { transform: translate(-25px, 30px) scale(0.95); }
+        }
+
+        /* Top Brand Gradient Ribbon */
+        .kaaf-gold-ribbon {
+            background: linear-gradient(90deg, 
+                #0A4C86 0%, 
+                #06B6D4 30%, 
+                #D4AF37 65%, 
+                #F6DF90 100%
+            );
+            height: 4px;
+        }
+
+        /* Subtle Stadium Pitch Geometry Pattern */
+        .stadium-grid {
+            background-image: 
+                linear-gradient(to right, rgba(212, 175, 55, 0.04) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(6, 182, 212, 0.04) 1px, transparent 1px);
+            background-size: 36px 36px;
+        }
+
+        /* Glassmorphic Cards */
+        .glass-navy {
+            background: linear-gradient(135deg, rgba(14, 34, 64, 0.84) 0%, rgba(5, 14, 28, 0.95) 100%);
+            border: 1px solid rgba(28, 117, 200, 0.35);
+            backdrop-filter: blur(16px);
+            transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .glass-navy:hover {
+            border-color: rgba(212, 175, 55, 0.7);
+            transform: translateY(-4px);
+            box-shadow: 0 22px 45px -12px rgba(28, 117, 200, 0.45);
+        }
+
+        .glass-gold {
+            background: linear-gradient(135deg, rgba(36, 28, 12, 0.86) 0%, rgba(8, 16, 30, 0.96) 100%);
+            border: 1px solid rgba(212, 175, 55, 0.45);
+            backdrop-filter: blur(16px);
+            transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .glass-gold:hover {
+            border-color: rgba(246, 223, 144, 0.9);
+            transform: translateY(-4px);
+            box-shadow: 0 22px 45px -12px rgba(212, 175, 55, 0.45);
+        }
+
+        .glass-cyan {
+            background: linear-gradient(135deg, rgba(8, 36, 48, 0.84) 0%, rgba(4, 18, 26, 0.95) 100%);
+            border: 1px solid rgba(6, 182, 212, 0.35);
+            backdrop-filter: blur(16px);
+            transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .glass-cyan:hover {
+            border-color: rgba(103, 232, 249, 0.85);
+            transform: translateY(-4px);
+            box-shadow: 0 22px 45px -12px rgba(6, 182, 212, 0.45);
+        }
+
+        .glass-emerald {
+            background: linear-gradient(135deg, rgba(8, 38, 28, 0.84) 0%, rgba(4, 20, 15, 0.95) 100%);
+            border: 1px solid rgba(16, 185, 129, 0.35);
+            backdrop-filter: blur(16px);
+            transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .glass-emerald:hover {
+            border-color: rgba(110, 231, 183, 0.85);
+            transform: translateY(-4px);
+            box-shadow: 0 22px 45px -12px rgba(16, 185, 129, 0.45);
+        }
+
+        .glass-rose {
+            background: linear-gradient(135deg, rgba(44, 14, 28, 0.84) 0%, rgba(18, 6, 14, 0.95) 100%);
+            border: 1px solid rgba(251, 113, 133, 0.35);
+            backdrop-filter: blur(16px);
+            transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .glass-rose:hover {
+            border-color: rgba(251, 113, 133, 0.85);
+            transform: translateY(-4px);
+            box-shadow: 0 22px 45px -12px rgba(225, 29, 72, 0.45);
+        }
+
+        /* Floating Elements */
+        @keyframes float-slow {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-8px); }
+        }
+
+        .animate-float-slow {
+            animation: float-slow 4.5s ease-in-out infinite;
+        }
+
+        .animate-float-delayed {
+            animation: float-slow 5s ease-in-out infinite 1.1s;
+        }
+
+        /* Navigation Link Indicator */
+        .nav-link {
+            position: relative;
+            transition: color 0.25s ease;
+        }
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -6px;
+            right: 0;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(90deg, #06B6D4, #D4AF37);
+            transition: width 0.3s ease;
+        }
+        .nav-link:hover::after,
+        .nav-link.active::after {
+            width: 100%;
+        }
+        .nav-link.active {
+            color: #F6DF90;
+        }
+
+        /* Scroll Reveal Animation */
+        .reveal-section {
+            opacity: 0;
+            transform: translateY(26px);
+            transition: opacity 0.75s cubic-bezier(0.16, 1, 0.3, 1), transform 0.75s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .reveal-section.is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-kaaf-gold selection:text-kaaf-navy">
+
+    <!-- Ambient Glow Orbs -->
+    <div class="ambient-orb w-96 h-96 bg-kaaf-blueLight top-10 right-10"></div>
+    <div class="ambient-orb w-96 h-96 bg-kaaf-cyan bottom-20 left-12" style="animation-delay: -7s;"></div>
+    <div class="ambient-orb w-80 h-80 bg-kaaf-gold top-1/2 left-1/3" style="animation-delay: -13s; opacity: 0.16;"></div>
+
+    <!-- Fullscreen Interactive Canvas -->
+    <canvas id="interactive-bg-canvas"></canvas>
+
+    <!-- FLOATING KAAF GROUP LOGO BUTTON (BOTTOM LEFT) -->
+    <aside class="fixed bottom-6 left-6 z-50">
+        <a href="https://kaafmarketing.sa/" target="_blank" rel="noopener noreferrer" title="شركة كاف النمو الإبداعي – KAAF Group" class="block w-14 h-14 rounded-full overflow-hidden border-2 border-kaaf-gold/85 p-0.5 bg-black/90 animate-float-slow transition-transform duration-300 hover:scale-110 shadow-glow-gold backdrop-blur-md">
+            <img src="https://i.ibb.co/qLQcG9vr/Whats-App-Image-2026-08-26-at-11-29-58.jpg" alt="KAAF Group Logo" class="w-full h-full object-cover rounded-full">
+        </a>
+    </aside>
+
+    <!-- STICKY TOP NAVIGATION BAR -->
+    <header id="top-nav" class="sticky top-0 z-50 bg-kaaf-navyDeep/88 backdrop-blur-xl border-b border-kaaf-border/75 px-4 lg:px-8 py-3.5 transition-all">
+        <div class="max-w-7xl mx-auto flex items-center justify-between gap-4">
+            <!-- Co-Branded Identity -->
+            <a href="#hero" class="flex items-center gap-2.5 group shrink-0">
+                <div class="w-11 h-11 rounded-2xl overflow-hidden border border-kaaf-gold/60 p-0.5 bg-black shrink-0 shadow-glow-gold transition-transform group-hover:scale-105">
+                    <img src="https://i.ibb.co/qLQcG9vr/Whats-App-Image-2026-08-26-at-11-29-58.jpg" alt="KAAF Group" class="w-full h-full object-cover rounded-xl">
+                </div>
+                <div>
+                    <div class="flex items-center gap-2">
+                        <span class="text-base font-black text-white tracking-wide font-ibm">KAAF Group</span>
+                        <span class="hidden sm:inline-block px-2 py-0.5 rounded-full bg-kaaf-gold/15 text-kaaf-goldLight text-[10px] font-extrabold border border-kaaf-gold/40 font-ibm">AQ21 Store</span>
+                    </div>
+                    <p class="text-[11px] text-gray-400 font-medium">شركة كاف النمو الإبداعي</p>
+                </div>
+            </a>
+
+            <!-- Desktop Navigation Links -->
+            <nav id="desktop-nav" class="hidden xl:flex items-center gap-3 text-xs font-bold text-gray-300">
+                <a href="#hero" class="nav-link hover:text-white">الرئيسية</a>
+                <a href="#positioning" class="nav-link hover:text-white">هوية AQ21</a>
+                <a href="#audit" class="nav-link hover:text-white">التشخيص الرقمي</a>
+                <a href="#swot" class="nav-link hover:text-white">SWOT</a>
+                <a href="#competitors" class="nav-link hover:text-white">المنافسون</a>
+                <a href="#content-strategy" class="nav-link hover:text-white">المحتوى</a>
+                <a href="#meta-ads" class="nav-link hover:text-white">Meta Ads</a>
+                <a href="#seo-cro" class="nav-link hover:text-white">SEO &amp; المتجر</a>
+                <a href="#roadmaps" class="nav-link hover:text-white">خطة العمل</a>
+                <a href="#kpis" class="nav-link hover:text-white">المؤشرات</a>
+                <a href="#commercial-offer" class="px-3.5 py-1.5 rounded-full bg-gradient-to-r from-kaaf-gold via-amber-400 to-kaaf-goldLight text-kaaf-navy font-black hover:brightness-110 shadow-glow-gold transition">الباقات</a>
+            </nav>
+
+            <!-- Mobile Menu Controls -->
+            <div class="flex xl:hidden items-center gap-2.5">
+                <a href="#commercial-offer" class="px-3.5 py-1.5 rounded-full bg-gradient-to-r from-kaaf-gold to-kaaf-goldLight text-kaaf-navy text-xs font-black">
+                    الباقات
+                </a>
+                <button id="mobile-menu-btn" aria-label="فتح القائمة" class="w-10 h-10 rounded-xl bg-kaaf-cardBg border border-kaaf-border text-white flex items-center justify-center hover:border-kaaf-gold transition">
+                    <i class="fa-solid fa-bars text-base"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Navigation Drawer -->
+        <div id="mobile-nav-drawer" class="hidden xl:hidden mt-3 pt-3 border-t border-kaaf-border/70 grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs font-bold text-gray-200">
+            <a href="#hero" class="mobile-nav-item p-2.5 rounded-xl bg-kaaf-cardBg/85 hover:bg-kaaf-blue/40 text-center transition">الرئيسية</a>
+            <a href="#positioning" class="mobile-nav-item p-2.5 rounded-xl bg-kaaf-cardBg/85 hover:bg-kaaf-blue/40 text-center transition">هوية AQ21</a>
+            <a href="#audit" class="mobile-nav-item p-2.5 rounded-xl bg-kaaf-cardBg/85 hover:bg-kaaf-blue/40 text-center transition">التشخيص الرقمي</a>
+            <a href="#swot" class="mobile-nav-item p-2.5 rounded-xl bg-kaaf-cardBg/85 hover:bg-kaaf-blue/40 text-center transition">تحليل SWOT</a>
+            <a href="#competitors" class="mobile-nav-item p-2.5 rounded-xl bg-kaaf-cardBg/85 hover:bg-kaaf-blue/40 text-center transition">المنافسون</a>
+            <a href="#content-strategy" class="mobile-nav-item p-2.5 rounded-xl bg-kaaf-cardBg/85 hover:bg-kaaf-blue/40 text-center transition">المحتوى</a>
+            <a href="#meta-ads" class="mobile-nav-item p-2.5 rounded-xl bg-kaaf-cardBg/85 hover:bg-kaaf-blue/40 text-center transition">Meta Ads</a>
+            <a href="#seo-cro" class="mobile-nav-item p-2.5 rounded-xl bg-kaaf-cardBg/85 hover:bg-kaaf-blue/40 text-center transition">SEO &amp; المتجر</a>
+            <a href="#roadmaps" class="mobile-nav-item p-2.5 rounded-xl bg-kaaf-cardBg/85 hover:bg-kaaf-blue/40 text-center transition">خطة 3 و6 أشهر</a>
+            <a href="#kpis" class="mobile-nav-item p-2.5 rounded-xl bg-kaaf-cardBg/85 hover:bg-kaaf-blue/40 text-center transition">لوحة المؤشرات</a>
+            <a href="#commercial-offer" class="mobile-nav-item p-2.5 rounded-xl bg-kaaf-gold/20 border border-kaaf-gold/40 text-kaaf-goldLight text-center transition">الباقات والاستثمار</a>
+        </div>
+    </header>
+
+    <!-- MAIN CONTINUOUS PROPOSAL CONTAINER -->
+    <main class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-24">
+
+        <!-- ========================================================================= -->
+        <!-- SECTION 01 & 02 — HERO SECTION (NO PRICING DISPLAYED)                     -->
+        <!-- ========================================================================= -->
+        <section id="hero" class="relative rounded-[32px] overflow-hidden p-8 sm:p-14 lg:p-20 bg-gradient-to-br from-kaaf-cardBg/95 via-kaaf-slate/95 to-kaaf-navyDeep/95 border border-kaaf-gold/45 shadow-web-card text-white backdrop-blur-xl stadium-grid">
+            <div class="kaaf-gold-ribbon absolute top-0 left-0 right-0"></div>
+
+            <!-- Decorative Classic Football Jersey & Stadium Arc Silhouette -->
+            <svg class="absolute bottom-2 left-4 w-80 h-64 text-kaaf-goldLight/10 pointer-events-none" viewBox="0 0 320 260" fill="none">
+                <!-- Classic Collar Jersey Outline -->
+                <path d="M95 55 L130 42 C142 54, 178 54, 190 42 L225 55 L265 95 L238 122 L212 98 V220 H108 V98 L82 122 L55 95 L95 55 Z" stroke="currentColor" stroke-width="2"/>
+                <path d="M130 42 L160 72 L190 42" stroke="currentColor" stroke-width="1.8"/>
+                <line x1="108" y1="125" x2="212" y2="125" stroke="currentColor" stroke-width="1.4" stroke-dasharray="6 4"/>
+                <text x="160" y="175" text-anchor="middle" fill="currentColor" font-size="38" font-weight="bold" font-family="sans-serif">21</text>
+                <!-- Stadium Pitch Arc -->
+                <path d="M25 235 Q160 195 295 235" stroke="currentColor" stroke-width="2"/>
+            </svg>
+
+            <div class="relative z-10 max-w-5xl mx-auto flex flex-col items-center text-center space-y-10">
+                <!-- Centered Hero Content -->
+                <div class="w-full flex flex-col items-center space-y-7">
+                    <!-- Presenter & Client Badges -->
+                    <div class="flex flex-wrap items-center justify-center gap-2.5">
+                        <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-kaaf-gold/20 border border-kaaf-gold/50 text-kaaf-goldLight text-xs font-black font-ibm">
+                            <i class="fa-solid fa-futbol text-kaaf-gold"></i>
+                            <span>AQ21 STORE • CLASSIC FOOTBALL CULTURE</span>
+                        </span>
+                        <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-kaaf-blue/40 border border-kaaf-blueLight/50 text-kaaf-cyanLight text-xs font-bold">
+                            <span>دراسة واستراتيجية تسويقية مقدمة من: شركة كاف النمو الإبداعي – KAAF Group</span>
+                        </span>
+                    </div>
+
+                    <!-- Headline & Subtitle -->
+                    <div class="space-y-4 max-w-4xl mx-auto">
+                        <h1 class="text-3xl sm:text-5xl lg:text-[54px] font-black text-white leading-[1.18] tracking-tight">
+                            من شغف كرة القدم.. <br>
+                            <span class="text-transparent bg-clip-text bg-gradient-to-l from-kaaf-goldLight via-kaaf-gold to-kaaf-cyanLight">
+                                إلى علامة تجارية أقوى وحضور رقمي أوسع
+                            </span>
+                        </h1>
+                        <p class="text-base sm:text-lg font-medium text-slate-200 leading-relaxed max-w-3xl mx-auto">
+                            نقترح على <strong class="font-ibm text-kaaf-goldLight">AQ21 Store</strong> استراتيجية تسويقية متكاملة تهدف إلى تعزيز حضور العلامة التجارية في سوق الملابس والمنتجات الرياضية، وزيادة الوصول إلى عشاق كرة القدم والقمصان الكلاسيكية، وتحويل الاهتمام بالمنتجات إلى زيارات وطلبات شراء من خلال المحتوى الإبداعي والإعلانات الرقمية وتحسين تجربة المتجر الإلكتروني.
+                        </p>
+                    </div>
+
+                    <!-- Strategy Highlight Pill -->
+                    <div class="inline-flex items-center gap-2.5 px-6 py-2.5 rounded-full bg-gradient-to-l from-kaaf-gold/25 via-black/80 to-kaaf-blueDeep border border-kaaf-gold/60 text-kaaf-goldLight text-xs sm:text-sm font-black font-ibm tracking-wider shadow-glow-gold">
+                        <i class="fa-solid fa-trophy text-kaaf-gold"></i>
+                        <span>DIGITAL GROWTH &amp; E-COMMERCE STRATEGY</span>
+                    </div>
+
+                    <!-- Official Store & Social Channels Strip -->
+                    <div class="w-full max-w-4xl mx-auto grid grid-cols-2 sm:grid-cols-4 gap-3 text-center text-xs">
+                        <a href="https://aq21s.com/ar" target="_blank" rel="noopener noreferrer" class="p-3.5 rounded-2xl bg-black/55 border border-kaaf-gold/40 hover:border-kaaf-gold transition space-y-1">
+                            <i class="fa-solid fa-store text-kaaf-gold text-base"></i>
+                            <div class="font-black text-white font-ibm">aq21s.com/ar</div>
+                            <div class="text-[10px] text-gray-300">المتجر الإلكتروني (سلة)</div>
+                        </a>
+                        <a href="https://www.instagram.com/aq.21_store" target="_blank" rel="noopener noreferrer" class="p-3.5 rounded-2xl bg-black/55 border border-pink-500/35 hover:border-pink-400 transition space-y-1">
+                            <i class="fa-brands fa-instagram text-pink-400 text-base"></i>
+                            <div class="font-black text-white font-ibm">@aq.21_store</div>
+                            <div class="text-[10px] text-gray-300">Instagram</div>
+                        </a>
+                        <a href="https://www.tiktok.com/@aq.21s" target="_blank" rel="noopener noreferrer" class="p-3.5 rounded-2xl bg-black/55 border border-kaaf-cyan/35 hover:border-kaaf-cyanLight transition space-y-1">
+                            <i class="fa-brands fa-tiktok text-kaaf-cyanLight text-base"></i>
+                            <div class="font-black text-white font-ibm">@aq.21s</div>
+                            <div class="text-[10px] text-gray-300">TikTok</div>
+                        </a>
+                        <a href="https://www.snapchat.com/@aqil5014" target="_blank" rel="noopener noreferrer" class="p-3.5 rounded-2xl bg-black/55 border border-yellow-400/35 hover:border-yellow-300 transition space-y-1">
+                            <i class="fa-brands fa-snapchat text-yellow-300 text-base"></i>
+                            <div class="font-black text-white font-ibm">@aqil5014</div>
+                            <div class="text-[10px] text-gray-300">Snapchat</div>
+                        </a>
+                    </div>
+
+                    <!-- Navigation CTAs (No Pricing) -->
+                    <div class="pt-1 flex flex-wrap items-center justify-center gap-4">
+                        <a href="#positioning" class="inline-flex items-center justify-center gap-2.5 px-7 py-4 rounded-2xl bg-gradient-to-r from-kaaf-gold via-amber-400 to-kaaf-goldLight text-kaaf-navy font-black text-xs sm:text-sm hover:brightness-110 shadow-glow-gold transition">
+                            <span>استعراض الدراسة والاستراتيجية الكاملة</span>
+                            <i class="fa-solid fa-arrow-down text-xs"></i>
+                        </a>
+                        <a href="#audit" class="inline-flex items-center justify-center gap-2 px-6 py-4 rounded-2xl bg-kaaf-blue/40 border border-kaaf-cyanLight/45 text-white font-bold text-xs sm:text-sm hover:border-kaaf-gold transition">
+                            <i class="fa-solid fa-magnifying-glass-chart text-kaaf-cyanLight"></i>
+                            <span>التشخيص الرقمي وتحليل SWOT</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Centered Visual Card: AQ21 Brand Identity & Classic Football Heritage -->
+                <div class="w-full flex justify-center">
+                    <div class="w-full max-w-xl rounded-3xl bg-kaaf-navyDeep/92 border border-kaaf-gold/50 p-7 sm:p-8 shadow-2xl backdrop-blur-md space-y-6 text-center">
+                        <div class="flex flex-col items-center justify-center gap-1.5 border-b border-white/10 pb-4">
+                            <span class="px-2.5 py-0.5 rounded-full bg-kaaf-cyan/20 text-kaaf-cyanLight text-[10px] font-bold border border-kaaf-cyan/35 font-ibm">FOOTBALL HERITAGE &amp; CLASSIC KITS</span>
+                            <span class="text-xs font-black text-kaaf-goldLight">دراسة تسويقية مخصصة لمتجر AQ21 Store</span>
+                        </div>
+
+                        <!-- AQ21 Brand Identity Visual Composition -->
+                        <div class="animate-float-slow">
+                            <div class="rounded-2xl bg-gradient-to-br from-kaaf-cardBg via-kaaf-slate to-black p-6 flex flex-col items-center justify-center shadow-inner border-2 border-kaaf-gold/55 space-y-4">
+                                <div class="w-40 h-40 sm:w-44 sm:h-44 rounded-2xl overflow-hidden border-2 border-kaaf-gold shadow-glow-gold bg-black">
+                                    <img src="https://i.ibb.co/mC2rdm02/12.jpg" alt="AQ21 Store Logo" class="w-full h-full object-cover">
+                                </div>
+                                <div class="space-y-0.5">
+                                    <div class="text-lg sm:text-xl font-black text-white font-ibm">AQ21 STORE</div>
+                                    <div class="text-xs text-gray-300">القمصان الكلاسيكية • ثقافة كرة القدم • الهوية الرياضية</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Three Strategic Pillars Strip -->
+                        <div class="grid grid-cols-3 gap-2.5 text-center text-[11px] font-bold">
+                            <div class="p-3 rounded-xl bg-black/55 border border-kaaf-gold/35 text-kaaf-goldLight">
+                                <i class="fa-solid fa-fire-flame-curved block mb-1 text-kaaf-gold text-sm"></i>
+                                <span>محتوى شغف الكرة</span>
+                            </div>
+                            <div class="p-3 rounded-xl bg-black/55 border border-kaaf-cyan/35 text-kaaf-cyanLight">
+                                <i class="fa-solid fa-bullseye block mb-1 text-kaaf-cyanLight text-sm"></i>
+                                <span>إعلانات Meta Ads</span>
+                            </div>
+                            <div class="p-3 rounded-xl bg-black/55 border border-emerald-500/35 text-emerald-300">
+                                <i class="fa-solid fa-cart-shopping block mb-1 text-emerald-300 text-sm"></i>
+                                <span>تحسين متجر سلة</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================================= -->
+        <!-- SECTION 03 — BUSINESS UNDERSTANDING & MARKET POSITIONING                  -->
+        <!-- ========================================================================= -->
+        <section id="positioning" class="reveal-section space-y-8">
+            <div class="space-y-2">
+                <div class="inline-flex items-center gap-2.5">
+                    <span class="px-3 py-1 rounded-full bg-kaaf-gold/20 text-kaaf-goldLight font-black text-xs border border-kaaf-gold/45">03</span>
+                    <span class="text-xs font-bold text-kaaf-cyanLight font-ibm uppercase tracking-wider">BUSINESS UNDERSTANDING &amp; MARKET POSITIONING</span>
+                </div>
+                <h2 class="text-2xl sm:text-4xl font-black text-white tracking-tight">نفهم هوية AQ21.. ونحدد فرص النمو الحقيقية</h2>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+                <!-- Store Identity & Community Positioning (6 Cols) -->
+                <div class="lg:col-span-6 glass-navy rounded-3xl p-7 sm:p-9 space-y-5 shadow-web-card flex flex-col justify-between">
+                    <div class="space-y-4">
+                        <div class="inline-flex items-center gap-2 text-kaaf-goldLight font-black text-sm">
+                            <i class="fa-solid fa-shirt text-kaaf-gold"></i>
+                            <span>هوية متخصصة ترتبط بثقافة كرة القدم الكلاسيكية</span>
+                        </div>
+                        <p class="text-sm sm:text-base text-slate-200 leading-relaxed font-medium">
+                            يتخصص متجر <strong class="font-ibm text-white">AQ21 Store</strong> في الملابس والمنتجات المستلهمة من عالم كرة القدم، بهوية ترتبط ارتباطًا وثيقًا بثقافة كرة القدم الكلاسيكية والمنتخبات والأندية الأيقونية ذات التاريخ العريق.
+                        </p>
+                        <p class="text-xs sm:text-sm text-gray-300 leading-relaxed">
+                            هذه الهوية المتخصصة تمنح المتجر ميزة تنافسية حقيقية: القدرة على بناء <strong class="text-kaaf-cyanLight">مجتمع متفاعل حول الحنين الكروي (Football Nostalgia)</strong>، والقمصان التاريخية، وثقافة كرة القدم، بدلًا من الدخول في منافسة سعرية تقليدية فقط.
+                        </p>
+                    </div>
+
+                    <div class="p-4 sm:p-5 rounded-2xl bg-gradient-to-l from-kaaf-gold/20 via-kaaf-cardBg to-kaaf-navyDeep border border-kaaf-gold/45 flex items-start gap-3">
+                        <i class="fa-solid fa-crown text-kaaf-gold text-base mt-1 shrink-0"></i>
+                        <div class="text-xs sm:text-sm text-gray-100 leading-relaxed">
+                            <strong class="text-kaaf-goldLight">التموضع الاستراتيجي المقترح:</strong> ترسيخ AQ21 كوجهة مفضلة لعشاق القمصان الكلاسيكية والقطع الرياضية ذات الطابع التاريخي في السوق السعودي.
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Brand Positioning Map: 6 Target Audience Clusters (6 Cols) -->
+                <div class="lg:col-span-6 glass-gold rounded-3xl p-7 sm:p-9 space-y-5 shadow-web-card">
+                    <div class="flex items-center justify-between border-b border-kaaf-gold/30 pb-3.5">
+                        <h3 class="text-lg font-black text-white flex items-center gap-2.5">
+                            <i class="fa-solid fa-users-viewfinder text-kaaf-gold"></i>
+                            <span>محاور التموضع والجمهور المستهدف لـ AQ21</span>
+                        </h3>
+                        <span class="text-xs text-kaaf-goldLight font-bold">6 شرائح رئيسية</span>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs sm:text-sm">
+                        <div class="p-4 rounded-2xl bg-black/50 border border-kaaf-gold/30 flex items-center gap-3">
+                            <div class="w-9 h-9 rounded-xl bg-kaaf-gold/20 text-kaaf-goldLight flex items-center justify-center shrink-0">
+                                <i class="fa-solid fa-futbol"></i>
+                            </div>
+                            <span class="font-bold text-white">عشاق كرة القدم</span>
+                        </div>
+
+                        <div class="p-4 rounded-2xl bg-black/50 border border-kaaf-cyan/30 flex items-center gap-3">
+                            <div class="w-9 h-9 rounded-xl bg-kaaf-cyan/20 text-kaaf-cyanLight flex items-center justify-center shrink-0">
+                                <i class="fa-solid fa-shirt"></i>
+                            </div>
+                            <span class="font-bold text-white">محبو القمصان الكلاسيكية</span>
+                        </div>
+
+                        <div class="p-4 rounded-2xl bg-black/50 border border-kaaf-blueLight/30 flex items-center gap-3">
+                            <div class="w-9 h-9 rounded-xl bg-kaaf-blue/35 text-kaaf-cyanLight flex items-center justify-center shrink-0">
+                                <i class="fa-solid fa-trophy"></i>
+                            </div>
+                            <span class="font-bold text-white">المهتمون بتاريخ المنتخبات والأندية</span>
+                        </div>
+
+                        <div class="p-4 rounded-2xl bg-black/50 border border-emerald-500/30 flex items-center gap-3">
+                            <div class="w-9 h-9 rounded-xl bg-emerald-500/20 text-emerald-300 flex items-center justify-center shrink-0">
+                                <i class="fa-solid fa-star"></i>
+                            </div>
+                            <span class="font-bold text-white">الباحثون عن قطع رياضية مميزة</span>
+                        </div>
+
+                        <div class="p-4 rounded-2xl bg-black/50 border border-kaaf-purple/30 flex items-center gap-3">
+                            <div class="w-9 h-9 rounded-xl bg-kaaf-purple/25 text-kaaf-purpleLight flex items-center justify-center shrink-0">
+                                <i class="fa-solid fa-fire"></i>
+                            </div>
+                            <span class="font-bold text-white">الشباب والمهتمون بثقافة كرة القدم</span>
+                        </div>
+
+                        <div class="p-4 rounded-2xl bg-black/50 border border-kaaf-gold/30 flex items-center gap-3">
+                            <div class="w-9 h-9 rounded-xl bg-kaaf-gold/20 text-kaaf-goldLight flex items-center justify-center shrink-0">
+                                <i class="fa-solid fa-gift"></i>
+                            </div>
+                            <span class="font-bold text-white">الباحثون عن هدايا مرتبطة بكرة القدم</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================================= -->
+        <!-- SECTION 04 — CURRENT DIGITAL PRESENCE ANALYSIS                            -->
+        <!-- ========================================================================= -->
+        <section id="audit" class="reveal-section space-y-8">
+            <div class="space-y-2">
+                <div class="inline-flex items-center gap-2.5">
+                    <span class="px-3 py-1 rounded-full bg-kaaf-blue/35 text-kaaf-cyanLight font-black text-xs border border-kaaf-blueLight/50">04</span>
+                    <span class="text-xs font-bold text-kaaf-cyanLight font-ibm uppercase tracking-wider">CURRENT DIGITAL PRESENCE AUDIT</span>
+                </div>
+                <h2 class="text-2xl sm:text-4xl font-black text-white tracking-tight">أين تقف AQ21 اليوم؟ وما الذي يمكن تطويره؟</h2>
+                <p class="text-xs sm:text-sm text-gray-300 max-w-3xl leading-relaxed">
+                    تشخيص عملي لواقع المتجر الإلكتروني وقنوات التواصل الاجتماعي والظهور البحثي والإعلاني، لتحديد نقاط الانطلاق وفرص التحسين ذات الأثر المباشر.
+                </p>
+            </div>
+
+            <!-- A. Website & E-commerce Experience -->
+            <div class="glass-navy rounded-[32px] p-6 sm:p-9 shadow-web-card space-y-6">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-white/10 pb-4">
+                    <div class="flex items-center gap-3">
+                        <span class="w-9 h-9 rounded-xl bg-kaaf-gold/20 text-kaaf-goldLight font-ibm font-black text-sm flex items-center justify-center">A</span>
+                        <div>
+                            <h3 class="text-lg sm:text-xl font-black text-white">تجربة الموقع والمتجر الإلكتروني (Website &amp; E-commerce Experience)</h3>
+                            <span class="text-xs text-gray-400">تحليل واجهة متجر aq21s.com المبني على منصة سلة</span>
+                        </div>
+                    </div>
+                    <span class="px-3 py-1 rounded-full bg-kaaf-cyan/20 text-kaaf-cyanLight text-xs font-bold border border-kaaf-cyan/35 font-ibm">Salla E-commerce</span>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                    <!-- Current Strengths -->
+                    <div class="p-6 rounded-2xl bg-emerald-950/25 border border-emerald-500/35 space-y-3">
+                        <h4 class="text-base font-black text-emerald-300 flex items-center gap-2">
+                            <i class="fa-solid fa-circle-check"></i>
+                            <span>نقاط القوة الحالية في المتجر</span>
+                        </h4>
+                        <ul class="space-y-2 text-xs sm:text-sm text-gray-200">
+                            <li>• متجر إلكتروني قائم ومهيأ على منصة <strong>سلة</strong>.</li>
+                            <li>• تصنيفات متنوعة للمنتجات تخدم اهتمامات المشجعين.</li>
+                            <li>• دعم اللغة العربية والإنجليزية.</li>
+                            <li>• وسائل دفع مناسبة للسوق السعودي (مدى، Visa، Mastercard، Apple Pay، STC Pay، وتمارا وفق الوسائل الظاهرة بالموقع).</li>
+                            <li>• الشحن المجاني للطلبات التي تتجاوز 300 ريال.</li>
+                            <li>• وجود سياسات واضحة للشحن والاستبدال والاسترجاع.</li>
+                            <li>• إمكانية متابعة الطلبات للعملاء.</li>
+                        </ul>
+                    </div>
+
+                    <!-- Improvement Opportunities -->
+                    <div class="p-6 rounded-2xl bg-amber-950/25 border border-kaaf-gold/40 space-y-3">
+                        <h4 class="text-base font-black text-kaaf-goldLight flex items-center gap-2">
+                            <i class="fa-solid fa-wand-magic-sparkles text-kaaf-gold"></i>
+                            <span>فرص التطوير والتحسين</span>
+                        </h4>
+                        <ul class="space-y-2 text-xs sm:text-sm text-gray-200">
+                            <li>• إبراز العروض والخصومات بشكل أكثر وضوحًا وجاذبية.</li>
+                            <li>• تحسين تجربة عرض المنتجات داخل الصفحات الرئيسية والتصنيفات.</li>
+                            <li>• تطوير وصف المنتجات والعناوين لإبراز القيمة والتفاصيل.</li>
+                            <li>• تحسين ظهور المراجعات والتقييمات الحقيقية للعملاء.</li>
+                            <li>• إبراز معلومات التواصل وعناصر الثقة بشكل أوضح.</li>
+                            <li>• تحسين رحلة العميل من اكتشاف المنتج إلى إتمام الشراء.</li>
+                            <li>• إبراز المنتجات الأكثر تميزًا والمنتجات المقترحة.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="p-4 rounded-2xl bg-black/55 border border-white/10 text-xs sm:text-sm text-gray-200 flex items-start gap-3">
+                    <i class="fa-solid fa-lightbulb text-kaaf-gold text-base mt-0.5 shrink-0"></i>
+                    <span>
+                        <strong class="text-kaaf-goldLight">الأثر التجاري لهذه التحسينات:</strong> يعمل وضوح العروض وتفاصيل المقاسات والمراجعات الحقيقية وعناصر الثقة على تقليل تردد الزائر في لحظة اتخاذ القرار، ورفع قابلية تحويل الزيارات الإعلانية والعضوية إلى طلبات شراء مكتملة.
+                    </span>
+                </div>
+            </div>
+
+            <!-- B, C, D Audit Cards -->
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                <!-- B. Social Media Presence -->
+                <div class="glass-cyan rounded-3xl p-6 sm:p-7 space-y-4 shadow-web-card flex flex-col justify-between">
+                    <div class="space-y-4">
+                        <div class="flex items-center justify-between border-b border-white/10 pb-3">
+                            <h3 class="text-base font-black text-white flex items-center gap-2">
+                                <span class="px-2 py-0.5 rounded bg-kaaf-cyan/25 text-kaaf-cyanLight font-ibm text-xs">B</span>
+                                <span>الحضور على التواصل الاجتماعي</span>
+                            </h3>
+                            <i class="fa-solid fa-hashtag text-kaaf-cyanLight"></i>
+                        </div>
+
+                        <div class="flex flex-wrap gap-1.5 text-[11px] font-ibm">
+                            <span class="px-2.5 py-1 rounded-lg bg-black/55 border border-pink-500/35 text-pink-300">IG: @aq.21_store</span>
+                            <span class="px-2.5 py-1 rounded-lg bg-black/55 border border-kaaf-cyan/35 text-kaaf-cyanLight">TT: @aq.21s</span>
+                            <span class="px-2.5 py-1 rounded-lg bg-black/55 border border-yellow-400/35 text-yellow-300">SC: @aqil5014</span>
+                        </div>
+
+                        <div class="space-y-1.5">
+                            <div class="text-xs font-black text-emerald-300">نقاط القوة:</div>
+                            <ul class="space-y-1 text-xs text-gray-300">
+                                <li>• وجود العلامة التجارية على أكثر من منصة.</li>
+                                <li>• امتلاك فرصة لبناء هوية متخصصة حول كرة القدم الكلاسيكية.</li>
+                                <li>• طبيعة المنتجات مناسبة جدًا للمحتوى المرئي والفيديوهات القصيرة وعرضها بأساليب إبداعية.</li>
+                            </ul>
+                        </div>
+
+                        <div class="space-y-1.5 pt-2 border-t border-white/10">
+                            <div class="text-xs font-black text-kaaf-goldLight">فرص التطوير الاستراتيجية:</div>
+                            <ul class="space-y-1 text-xs text-gray-200">
+                                <li>• تطوير انتظام النشر وتنويع المحتوى بين الترفيه والمنتجات والمعلومات.</li>
+                                <li>• زيادة استخدام Reels وTikTok وتطوير أسلوب إبراز تفاصيل المنتجات.</li>
+                                <li>• بناء مجتمع من عشاق القمصان الكلاسيكية، وتوظيف آراء العملاء، وتطوير المحتوى التفاعلي والمسابقات.</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <p class="text-[11px] text-gray-400 pt-2 border-t border-white/5">
+                        * تُطرح هذه النقاط كفرص تطوير استراتيجية قابلة للتفعيل دون الاطلاع على تحليلات الحسابات الداخلية.
+                    </p>
+                </div>
+
+                <!-- C. SEO & Search Visibility -->
+                <div class="glass-navy rounded-3xl p-6 sm:p-7 space-y-4 shadow-web-card flex flex-col justify-between">
+                    <div class="space-y-4">
+                        <div class="flex items-center justify-between border-b border-white/10 pb-3">
+                            <h3 class="text-base font-black text-white flex items-center gap-2">
+                                <span class="px-2 py-0.5 rounded bg-kaaf-blue/40 text-kaaf-cyanLight font-ibm text-xs">C</span>
+                                <span>SEO والظهور في محركات البحث</span>
+                            </h3>
+                            <i class="fa-solid fa-magnifying-glass text-kaaf-cyanLight"></i>
+                        </div>
+                        <p class="text-xs text-gray-300 leading-relaxed">
+                            فرص جوهرية لرفع اكتشاف المتجر مجانًا عندما يبحث المشجعون عن القمصان الكلاسيكية وأطقم المنتخبات:
+                        </p>
+                        <ul class="space-y-2 text-xs sm:text-sm text-gray-200">
+                            <li>• تحسين <span class="font-ibm text-white font-bold">Meta Titles &amp; Meta Descriptions</span>.</li>
+                            <li>• تطوير وصف الفئات والمنتجات وتنظيم بنية عناوين <span class="font-ibm text-white font-bold">H1 &amp; H2</span>.</li>
+                            <li>• استهداف كلمات البحث المرتبطة بالقمصان الكلاسيكية والمنتخبات.</li>
+                            <li>• تحسين الربط الداخلي بين الفئات والمنتجات.</li>
+                            <li>• إضافة محتوى يثري ظهور المتجر في نتائج البحث وتحسين تجربة صفحات المنتجات.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- D. Paid Advertising -->
+                <div class="glass-gold rounded-3xl p-6 sm:p-7 space-y-4 shadow-web-card flex flex-col justify-between">
+                    <div class="space-y-4">
+                        <div class="flex items-center justify-between border-b border-kaaf-gold/30 pb-3">
+                            <h3 class="text-base font-black text-white flex items-center gap-2">
+                                <span class="px-2 py-0.5 rounded bg-kaaf-gold/25 text-kaaf-goldLight font-ibm text-xs">D</span>
+                                <span>الإعلانات المدفوعة (Paid Ads)</span>
+                            </h3>
+                            <i class="fa-solid fa-bullhorn text-kaaf-gold"></i>
+                        </div>
+                        <p class="text-xs text-gray-300 leading-relaxed">
+                            لا يمكن تأكيد أداء الحسابات الإعلانية السابقة دون الوصول المباشر إليها، وتتمثل الفرصة الحالية في بناء منظومة <strong class="font-ibm text-white">Meta Ads</strong> احترافية تشمل:
+                        </p>
+                        <ul class="space-y-2 text-xs sm:text-sm text-gray-200">
+                            <li>• بناء حملات <span class="font-ibm text-kaaf-goldLight font-bold">Meta Ads</span> موجهة بدقة.</li>
+                            <li>• استهداف عشاق كرة القدم والمهتمين بالقمصان الكلاسيكية.</li>
+                            <li>• حملات إعادة استهداف زوار المتجر (Retargeting).</li>
+                            <li>• حملات مخصصة للمنتجات الأكثر جاذبية.</li>
+                            <li>• اختبار إعلانات متعددة وقياس المبيعات والتحويلات.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================================= -->
+        <!-- SECTION 05 — SWOT ANALYSIS                                                -->
+        <!-- ========================================================================= -->
+        <section id="swot" class="reveal-section space-y-8">
+            <div class="space-y-2">
+                <div class="inline-flex items-center gap-2.5">
+                    <span class="px-3 py-1 rounded-full bg-kaaf-gold/25 text-kaaf-goldLight font-black text-xs border border-kaaf-gold/50">05</span>
+                    <span class="text-xs font-bold text-kaaf-goldLight font-ibm uppercase tracking-wider">STRATEGIC SWOT MATRIX</span>
+                </div>
+                <h2 class="text-2xl sm:text-4xl font-black text-white tracking-tight">تحليل الوضع الحالي — نقاط القوة والتحديات والفرص</h2>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <!-- STRENGTHS -->
+                <div class="glass-emerald rounded-3xl p-6 sm:p-8 space-y-4 shadow-web-card border-t-4 border-t-emerald-400">
+                    <div class="flex items-center justify-between border-b border-emerald-500/30 pb-3.5">
+                        <div>
+                            <span class="text-xs font-ibm font-black text-emerald-300">S • STRENGTHS</span>
+                            <h3 class="text-xl font-black text-white">نقاط القوة</h3>
+                        </div>
+                        <div class="w-11 h-11 rounded-2xl bg-emerald-500/20 text-emerald-300 flex items-center justify-center text-lg">
+                            <i class="fa-solid fa-shield-halved"></i>
+                        </div>
+                    </div>
+                    <ul class="space-y-2.5 text-xs sm:text-sm text-gray-100">
+                        <li class="flex items-start gap-2.5"><i class="fa-solid fa-check text-emerald-400 mt-1 shrink-0"></i><span>هوية متخصصة في كرة القدم والمنتجات الكلاسيكية.</span></li>
+                        <li class="flex items-start gap-2.5"><i class="fa-solid fa-check text-emerald-400 mt-1 shrink-0"></i><span>متجر إلكتروني قائم وجاهز لاستقبال الطلبات.</span></li>
+                        <li class="flex items-start gap-2.5"><i class="fa-solid fa-check text-emerald-400 mt-1 shrink-0"></i><span>دعم خيارات دفع متعددة تناسب السوق السعودي.</span></li>
+                        <li class="flex items-start gap-2.5"><i class="fa-solid fa-check text-emerald-400 mt-1 shrink-0"></i><span>شحن مجاني للطلبات فوق 300 ريال.</span></li>
+                        <li class="flex items-start gap-2.5"><i class="fa-solid fa-check text-emerald-400 mt-1 shrink-0"></i><span>وجود حسابات على Instagram وTikTok وSnapchat.</span></li>
+                        <li class="flex items-start gap-2.5"><i class="fa-solid fa-check text-emerald-400 mt-1 shrink-0"></i><span>إمكانية استهداف جمهور متخصص ومهتم بالفعل بالمنتجات.</span></li>
+                    </ul>
+                </div>
+
+                <!-- WEAKNESSES / IMPROVEMENT AREAS -->
+                <div class="glass-gold rounded-3xl p-6 sm:p-8 space-y-4 shadow-web-card border-t-4 border-t-kaaf-gold">
+                    <div class="flex items-center justify-between border-b border-kaaf-gold/30 pb-3.5">
+                        <div>
+                            <span class="text-xs font-ibm font-black text-kaaf-goldLight">W • IMPROVEMENT AREAS</span>
+                            <h3 class="text-xl font-black text-white">نقاط تحتاج إلى تطوير</h3>
+                        </div>
+                        <div class="w-11 h-11 rounded-2xl bg-kaaf-gold/20 text-kaaf-goldLight flex items-center justify-center text-lg">
+                            <i class="fa-solid fa-wrench"></i>
+                        </div>
+                    </div>
+                    <ul class="space-y-2.5 text-xs sm:text-sm text-gray-100">
+                        <li class="flex items-start gap-2.5"><i class="fa-solid fa-arrow-up-right-dots text-kaaf-gold mt-1 shrink-0"></i><span>الحاجة إلى إبراز العروض بشكل أقوى.</span></li>
+                        <li class="flex items-start gap-2.5"><i class="fa-solid fa-arrow-up-right-dots text-kaaf-gold mt-1 shrink-0"></i><span>فرصة لتحسين عرض تقييمات العملاء.</span></li>
+                        <li class="flex items-start gap-2.5"><i class="fa-solid fa-arrow-up-right-dots text-kaaf-gold mt-1 shrink-0"></i><span>الحاجة إلى تطوير المحتوى المرئي والتفاعلي.</span></li>
+                        <li class="flex items-start gap-2.5"><i class="fa-solid fa-arrow-up-right-dots text-kaaf-gold mt-1 shrink-0"></i><span>فرص إضافية لتحسين SEO.</span></li>
+                        <li class="flex items-start gap-2.5"><i class="fa-solid fa-arrow-up-right-dots text-kaaf-gold mt-1 shrink-0"></i><span>الحاجة إلى بناء مسار تسويقي متكامل بين المحتوى والإعلانات والمتجر.</span></li>
+                    </ul>
+                </div>
+
+                <!-- OPPORTUNITIES -->
+                <div class="glass-cyan rounded-3xl p-6 sm:p-8 space-y-4 shadow-web-card border-t-4 border-t-kaaf-cyanLight">
+                    <div class="flex items-center justify-between border-b border-kaaf-cyan/30 pb-3.5">
+                        <div>
+                            <span class="text-xs font-ibm font-black text-kaaf-cyanLight">O • OPPORTUNITIES</span>
+                            <h3 class="text-xl font-black text-white">الفرص المتاحة للنمو</h3>
+                        </div>
+                        <div class="w-11 h-11 rounded-2xl bg-kaaf-cyan/20 text-kaaf-cyanLight flex items-center justify-center text-lg">
+                            <i class="fa-solid fa-rocket"></i>
+                        </div>
+                    </div>
+                    <ul class="space-y-2.5 text-xs sm:text-sm text-gray-100">
+                        <li class="flex items-start gap-2.5"><i class="fa-solid fa-sparkles text-kaaf-cyanLight mt-1 shrink-0"></i><span>زيادة الاهتمام بالقمصان الكلاسيكية وثقافة كرة القدم.</span></li>
+                        <li class="flex items-start gap-2.5"><i class="fa-solid fa-sparkles text-kaaf-cyanLight mt-1 shrink-0"></i><span>استغلال الأحداث الرياضية والمواسم الكروية.</span></li>
+                        <li class="flex items-start gap-2.5"><i class="fa-solid fa-sparkles text-kaaf-cyanLight mt-1 shrink-0"></i><span>بناء محتوى متخصص حول تاريخ المنتخبات والأندية.</span></li>
+                        <li class="flex items-start gap-2.5"><i class="fa-solid fa-sparkles text-kaaf-cyanLight mt-1 shrink-0"></i><span>التعاون مع صناع المحتوى الرياضي.</span></li>
+                        <li class="flex items-start gap-2.5"><i class="fa-solid fa-sparkles text-kaaf-cyanLight mt-1 shrink-0"></i><span>إطلاق عروض موسمية وحزم منتجات.</span></li>
+                        <li class="flex items-start gap-2.5"><i class="fa-solid fa-sparkles text-kaaf-cyanLight mt-1 shrink-0"></i><span>إعادة استهداف زوار المتجر وزيادة المبيعات من خلال تحسين تجربة الشراء.</span></li>
+                    </ul>
+                </div>
+
+                <!-- THREATS -->
+                <div class="glass-rose rounded-3xl p-6 sm:p-8 space-y-4 shadow-web-card border-t-4 border-t-rose-400">
+                    <div class="flex items-center justify-between border-b border-rose-500/30 pb-3.5">
+                        <div>
+                            <span class="text-xs font-ibm font-black text-rose-300">T • THREATS &amp; CHALLENGES</span>
+                            <h3 class="text-xl font-black text-white">التحديات والمخاطر السوقية</h3>
+                        </div>
+                        <div class="w-11 h-11 rounded-2xl bg-rose-500/20 text-rose-300 flex items-center justify-center text-lg">
+                            <i class="fa-solid fa-triangle-exclamation"></i>
+                        </div>
+                    </div>
+                    <ul class="space-y-2.5 text-xs sm:text-sm text-gray-100">
+                        <li class="flex items-start gap-2.5"><i class="fa-solid fa-circle-dot text-rose-400 mt-1 shrink-0"></i><span>المنافسة مع متاجر الملابس الرياضية المتخصصة.</span></li>
+                        <li class="flex items-start gap-2.5"><i class="fa-solid fa-circle-dot text-rose-400 mt-1 shrink-0"></i><span>العروض السعرية القوية لدى المنافسين.</span></li>
+                        <li class="flex items-start gap-2.5"><i class="fa-solid fa-circle-dot text-rose-400 mt-1 shrink-0"></i><span>ارتفاع تكاليف الإعلانات الرقمية.</span></li>
+                        <li class="flex items-start gap-2.5"><i class="fa-solid fa-circle-dot text-rose-400 mt-1 shrink-0"></i><span>تغير اهتمامات الجمهور والمواسم الرياضية.</span></li>
+                        <li class="flex items-start gap-2.5"><i class="fa-solid fa-circle-dot text-rose-400 mt-1 shrink-0"></i><span>سهولة مقارنة المنتجات والأسعار بين المتاجر الإلكترونية.</span></li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================================= -->
+        <!-- SECTION 06 — COMPETITOR ANALYSIS                                          -->
+        <!-- ========================================================================= -->
+        <section id="competitors" class="reveal-section space-y-8">
+            <div class="space-y-2">
+                <div class="inline-flex items-center gap-2.5">
+                    <span class="px-3 py-1 rounded-full bg-kaaf-blue/35 text-kaaf-cyanLight font-black text-xs border border-kaaf-blueLight/50">06</span>
+                    <span class="text-xs font-bold text-kaaf-cyanLight font-ibm uppercase tracking-wider">COMPETITIVE BENCHMARKING</span>
+                </div>
+                <h2 class="text-2xl sm:text-4xl font-black text-white tracking-tight">السوق لا ينتظر.. والمنافسة تحتاج إلى تميز واضح</h2>
+            </div>
+
+            <!-- Two Observed Competitors Cards -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div class="glass-navy rounded-3xl p-6 sm:p-7 space-y-3 border-r-4 border-r-kaaf-cyanLight">
+                    <div class="flex items-center justify-between">
+                        <h3 class="text-lg font-black text-white font-ibm">Football Store — sportswear.sa</h3>
+                        <i class="fa-solid fa-store text-kaaf-cyanLight"></i>
+                    </div>
+                    <ul class="space-y-2 text-xs sm:text-sm text-gray-200">
+                        <li>• إبراز العروض التجارية على الواجهة الرئيسية.</li>
+                        <li>• استخدام عروض تجميع المنتجات (Bundles).</li>
+                        <li>• استغلال المناسبات الرياضية في التحفيز الشرائي.</li>
+                    </ul>
+                </div>
+
+                <div class="glass-navy rounded-3xl p-6 sm:p-7 space-y-3 border-r-4 border-r-kaaf-blueLight">
+                    <div class="flex items-center justify-between">
+                        <h3 class="text-lg font-black text-white font-ibm">Nadik Shop — nadikshop.sa</h3>
+                        <i class="fa-solid fa-bag-shopping text-kaaf-cyanLight"></i>
+                    </div>
+                    <ul class="space-y-2 text-xs sm:text-sm text-gray-200">
+                        <li>• تنوع تصنيفات المنتجات الرياضية.</li>
+                        <li>• إبراز العروض والحزم بشكل مباشر للزائر.</li>
+                        <li>• تقديم خيارات متعددة للعملاء داخل المتجر.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- AQ21 Strategic Differentiation Highlight -->
+            <div class="p-5 sm:p-6 rounded-3xl bg-gradient-to-l from-kaaf-gold/20 via-kaaf-cardBg to-kaaf-navyDeep border border-kaaf-gold/50 flex items-start gap-4">
+                <div class="w-11 h-11 rounded-2xl bg-kaaf-gold/20 text-kaaf-gold flex items-center justify-center text-lg shrink-0">
+                    <i class="fa-solid fa-chess-queen"></i>
+                </div>
+                <div class="space-y-1">
+                    <div class="text-xs font-black text-kaaf-goldLight">فرصة التميز التنافسي لـ AQ21 Store:</div>
+                    <p class="text-xs sm:text-base text-white leading-relaxed font-semibold">
+                        بدلًا من الدخول في منافسة سعرية مباشرة، يمكن لـ <strong class="font-ibm text-kaaf-goldLight">AQ21</strong> بناء هوية أقوى ترتكز على <strong class="text-kaaf-cyanLight">القمصان الكلاسيكية، والمنتجات المميزة، والمحتوى المرتبط بتاريخ كرة القدم، وتجربة تسوق أكثر وضوحًا</strong>.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Comparison Table -->
+            <div class="overflow-x-auto rounded-3xl border border-kaaf-border shadow-web-card bg-kaaf-slate/90 backdrop-blur-md">
+                <table class="w-full text-right text-xs sm:text-sm">
+                    <thead class="bg-kaaf-cardBg text-gray-100 border-b border-kaaf-border font-black">
+                        <tr>
+                            <th class="p-4">محور المقارنة</th>
+                            <th class="p-4 text-kaaf-cyanLight font-ibm">sportswear.sa</th>
+                            <th class="p-4 text-kaaf-cyanLight font-ibm">nadikshop.sa</th>
+                            <th class="p-4 text-kaaf-goldLight">مسار تميز AQ21 Store المقترح</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-kaaf-border/60 text-gray-200">
+                        <tr class="hover:bg-kaaf-cardBg/50 transition">
+                            <td class="p-4 font-black text-white font-ibm">Product Positioning</td>
+                            <td class="p-4">منتجات رياضية وعروض تجارية عامة</td>
+                            <td class="p-4">تنوع تصنيفات وخيارات متعددة</td>
+                            <td class="p-4 text-kaaf-goldLight font-bold">هوية متخصصة في القمصان الكلاسيكية وثقافة كرة القدم</td>
+                        </tr>
+                        <tr class="hover:bg-kaaf-cardBg/50 transition">
+                            <td class="p-4 font-black text-white font-ibm">Offers &amp; Promotions</td>
+                            <td class="p-4">إبراز العروض وتجميع المنتجات</td>
+                            <td class="p-4">إبراز العروض والحزم</td>
+                            <td class="p-4 text-kaaf-goldLight font-bold">إبراز العروض والباقات واستثمار الشحن المجاني فوق 300 ريال</td>
+                        </tr>
+                        <tr class="hover:bg-kaaf-cardBg/50 transition">
+                            <td class="p-4 font-black text-white font-ibm">Social Content</td>
+                            <td class="p-4">تركيز على العروض والمواسم</td>
+                            <td class="p-4">عرض التنوع والمنتجات</td>
+                            <td class="p-4 text-kaaf-goldLight font-bold">سرد قصص القمصان التاريخية والتحديات والتفاعل الكروي</td>
+                        </tr>
+                        <tr class="hover:bg-kaaf-cardBg/50 transition">
+                            <td class="p-4 font-black text-white font-ibm">Customer Trust</td>
+                            <td class="p-4">تواجد تجاري واضح</td>
+                            <td class="p-4">تنوع الخيارات للعميل</td>
+                            <td class="p-4 text-kaaf-goldLight font-bold">إبراز المراجعات الحقيقية والسياسات ووسائل الدفع السعودية</td>
+                        </tr>
+                        <tr class="hover:bg-kaaf-cardBg/50 transition">
+                            <td class="p-4 font-black text-white font-ibm">E-commerce Experience</td>
+                            <td class="p-4">واجهة تبرز العروض مباشرة</td>
+                            <td class="p-4">تصفح متعدد الفئات</td>
+                            <td class="p-4 text-kaaf-goldLight font-bold">تجربة شراء سلسة على سلة تبرز التفاصيل والمقاسات والمنتجات المكملة</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- ========================================================================= -->
+        <!-- SECTION 07 — MARKETING OBJECTIVES                                         -->
+        <!-- ========================================================================= -->
+        <section id="objectives" class="reveal-section space-y-8">
+            <div class="space-y-2">
+                <div class="inline-flex items-center gap-2.5">
+                    <span class="px-3 py-1 rounded-full bg-kaaf-gold/20 text-kaaf-goldLight font-black text-xs border border-kaaf-gold/45">07</span>
+                    <span class="text-xs font-bold text-kaaf-goldLight font-ibm uppercase tracking-wider">STRATEGIC MARKETING OBJECTIVES</span>
+                </div>
+                <h2 class="text-2xl sm:text-4xl font-black text-white tracking-tight">أهدافنا التسويقية.. من الظهور إلى الشراء</h2>
+                <p class="text-xs sm:text-sm text-gray-300">أهداف استراتيجية مترابطة توجه كافة الأنشطة التسويقية (وتمثل أهدافًا للعمل والتطوير وليست نتائج رقمية مضمونة مسبقًا):</p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+                <div class="glass-navy rounded-3xl p-5 space-y-2.5 border-t-4 border-t-kaaf-cyanLight">
+                    <span class="text-[11px] font-ibm font-black text-kaaf-cyanLight">01 • BRAND AWARENESS</span>
+                    <h3 class="text-base font-black text-white">الوعي بالعلامة</h3>
+                    <p class="text-xs text-gray-300 leading-relaxed">زيادة انتشار AQ21 Store بين عشاق كرة القدم في السوق السعودي.</p>
+                </div>
+
+                <div class="glass-navy rounded-3xl p-5 space-y-2.5 border-t-4 border-t-kaaf-blueLight">
+                    <span class="text-[11px] font-ibm font-black text-kaaf-cyanLight">02 • AUDIENCE GROWTH</span>
+                    <h3 class="text-base font-black text-white">نمو الجمهور المهتم</h3>
+                    <p class="text-xs text-gray-300 leading-relaxed">بناء قاعدة متابعين مهتمين بالمنتجات الكلاسيكية والرياضية.</p>
+                </div>
+
+                <div class="glass-cyan rounded-3xl p-5 space-y-2.5 border-t-4 border-t-kaaf-cyan">
+                    <span class="text-[11px] font-ibm font-black text-kaaf-cyanLight">03 • WEBSITE TRAFFIC</span>
+                    <h3 class="text-base font-black text-white">الزيارات المؤهلة</h3>
+                    <p class="text-xs text-gray-300 leading-relaxed">زيادة الزيارات المؤهلة للمتجر الإلكتروني واكتشاف المنتجات.</p>
+                </div>
+
+                <div class="glass-gold rounded-3xl p-5 space-y-2.5 border-t-4 border-t-kaaf-gold">
+                    <span class="text-[11px] font-ibm font-black text-kaaf-goldLight">04 • CONVERSION</span>
+                    <h3 class="text-base font-black text-white">تحسين التحويل</h3>
+                    <p class="text-xs text-gray-200 leading-relaxed">تحسين رحلة الشراء وتقليل التردد قبل إتمام الطلب.</p>
+                </div>
+
+                <div class="glass-gold rounded-3xl p-5 space-y-2.5 border-t-4 border-t-kaaf-gold">
+                    <span class="text-[11px] font-ibm font-black text-kaaf-goldLight">05 • SALES GROWTH</span>
+                    <h3 class="text-base font-black text-white">دعم نمو المبيعات</h3>
+                    <p class="text-xs text-gray-200 leading-relaxed">دعم نمو المبيعات من خلال استراتيجيات المحتوى والإعلانات وإعادة الاستهداف.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================================= -->
+        <!-- SECTION 08 — SOCIAL MEDIA MANAGEMENT & CONTENT STRATEGY                   -->
+        <!-- ========================================================================= -->
+        <section id="content-strategy" class="reveal-section space-y-8">
+            <div class="space-y-2">
+                <div class="inline-flex items-center gap-2.5">
+                    <span class="px-3 py-1 rounded-full bg-kaaf-purple/30 text-kaaf-purpleLight font-black text-xs border border-kaaf-purple/50">08</span>
+                    <span class="text-xs font-bold text-kaaf-purpleLight font-ibm uppercase tracking-wider">SOCIAL MEDIA &amp; CONTENT STRATEGY</span>
+                </div>
+                <h2 class="text-2xl sm:text-4xl font-black text-white tracking-tight">محتوى يصنع هوية.. وليس مجرد منشورات للمنتجات</h2>
+                <p class="text-xs sm:text-sm text-gray-300 max-w-3xl leading-relaxed">
+                    نبني استراتيجية محتوى ترتكز على 5 محاور إبداعية متكاملة تربط القميص الكلاسيكي بالشغف الكروي وتدفع المتابع للتفاعل والشراء.
+                </p>
+            </div>
+
+            <!-- 5 Content Pillars Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+                <!-- Pillar 01 -->
+                <div class="glass-navy rounded-3xl p-6 space-y-3 border-t-4 border-t-kaaf-cyanLight">
+                    <div class="flex items-center justify-between">
+                        <span class="text-[11px] font-ibm font-black text-kaaf-cyanLight">PILLAR 01 • PRODUCT SHOWCASE</span>
+                        <i class="fa-solid fa-shirt text-kaaf-cyanLight text-lg"></i>
+                    </div>
+                    <h3 class="text-base font-black text-white">استعراض المنتجات وتفاصيلها</h3>
+                    <ul class="space-y-1.5 text-xs text-gray-300">
+                        <li>• تصوير القمصان والمنتجات وإبراز الخامات والتفاصيل.</li>
+                        <li>• عرض المنتجات من زوايا متعددة.</li>
+                        <li>• إبراز المنتجات الجديدة والمميزة وطرق تنسيقها.</li>
+                    </ul>
+                </div>
+
+                <!-- Pillar 02 -->
+                <div class="glass-gold rounded-3xl p-6 space-y-3 border-t-4 border-t-kaaf-gold">
+                    <div class="flex items-center justify-between">
+                        <span class="text-[11px] font-ibm font-black text-kaaf-goldLight">PILLAR 02 • FOOTBALL NOSTALGIA</span>
+                        <i class="fa-solid fa-trophy text-kaaf-gold text-lg"></i>
+                    </div>
+                    <h3 class="text-base font-black text-white">الحنين الكروي وتاريخ القمصان</h3>
+                    <ul class="space-y-1.5 text-xs text-gray-200">
+                        <li>• قصص القمصان التاريخية ولحظات كروية لا تُنسى.</li>
+                        <li>• تاريخ المنتخبات والأندية ومعلومات عن التصاميم الكلاسيكية.</li>
+                        <li>• محتوى يربط المنتج بذكريات الجمهور وشغفه.</li>
+                    </ul>
+                </div>
+
+                <!-- Pillar 03 -->
+                <div class="glass-navy rounded-3xl p-6 space-y-3 border-t-4 border-t-kaaf-purpleLight">
+                    <div class="flex items-center justify-between">
+                        <span class="text-[11px] font-ibm font-black text-kaaf-purpleLight">PILLAR 03 • INTERACTIVE CONTENT</span>
+                        <i class="fa-solid fa-gamepad text-kaaf-purpleLight text-lg"></i>
+                    </div>
+                    <h3 class="text-base font-black text-white">المحتوى التفاعلي والمسابقات</h3>
+                    <ul class="space-y-1.5 text-xs text-gray-300">
+                        <li>• اختبارات معلومات كروية وتحديات بين المتابعين.</li>
+                        <li>• التصويت على أفضل قميص وأسئلة عن تاريخ كرة القدم.</li>
+                        <li>• مسابقات تفاعلية ترفع المشاركة والانتشار.</li>
+                    </ul>
+                </div>
+
+                <!-- Pillar 04 -->
+                <div class="glass-emerald rounded-3xl p-6 space-y-3 border-t-4 border-t-emerald-400">
+                    <div class="flex items-center justify-between">
+                        <span class="text-[11px] font-ibm font-black text-emerald-300">PILLAR 04 • SOCIAL PROOF</span>
+                        <i class="fa-solid fa-star text-emerald-300 text-lg"></i>
+                    </div>
+                    <h3 class="text-base font-black text-white">تجارب وآراء العملاء</h3>
+                    <ul class="space-y-1.5 text-xs text-gray-200">
+                        <li>• إبراز آراء العملاء الحقيقية وتجارب الشراء.</li>
+                        <li>• مشاركة صور العملاء بإذنهم ومراجعات المنتجات.</li>
+                        <li>• إبراز الطلبات وتجارب الاستلام لتعزيز الثقة.</li>
+                    </ul>
+                </div>
+
+                <!-- Pillar 05 (Spans 2 cols on lg) -->
+                <div class="lg:col-span-2 glass-gold rounded-3xl p-6 space-y-3 border-t-4 border-t-kaaf-gold flex flex-col justify-center">
+                    <div class="flex items-center justify-between">
+                        <span class="text-[11px] font-ibm font-black text-kaaf-goldLight">PILLAR 05 • OFFERS &amp; PROMOTIONS</span>
+                        <i class="fa-solid fa-tags text-kaaf-gold text-lg"></i>
+                    </div>
+                    <h3 class="text-base font-black text-white">العروض والحملات الموسمية</h3>
+                    <p class="text-xs sm:text-sm text-gray-200 leading-relaxed">
+                        إبراز عروض المنتجات، باقات الشراء المتعددة، العروض الموسمية، حملات المناسبات الرياضية، والعروض محدودة المدة عند اعتمادها لتحفيز قرار الشراء الفوري.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Platform Strategy & Suggested Publishing Frequency -->
+            <div class="glass-navy rounded-[32px] p-6 sm:p-9 shadow-web-card space-y-6">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-white/10 pb-3.5">
+                    <h3 class="text-lg font-black text-white">خطة النشر المقترحة حسب كل منصة</h3>
+                    <span class="text-xs text-kaaf-cyanLight font-bold">معدل نشر مقترح قابل للتعديل حسب الإنتاج والاعتماد</span>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+                    <!-- Instagram -->
+                    <div class="p-5 rounded-2xl bg-black/50 border border-pink-500/35 space-y-3">
+                        <div class="flex items-center justify-between">
+                            <span class="text-base font-black text-white font-ibm">Instagram</span>
+                            <span class="px-2.5 py-0.5 rounded-full bg-pink-500/20 text-pink-300 text-xs font-bold">3–4 أسبوعيًا</span>
+                        </div>
+                        <p class="text-xs text-gray-300">Reels، Stories، تصوير المنتجات الاحترافي، Carousels، وآراء العملاء.</p>
+                    </div>
+
+                    <!-- TikTok -->
+                    <div class="p-5 rounded-2xl bg-black/50 border border-kaaf-cyan/35 space-y-3">
+                        <div class="flex items-center justify-between">
+                            <span class="text-base font-black text-white font-ibm">TikTok</span>
+                            <span class="px-2.5 py-0.5 rounded-full bg-kaaf-cyan/20 text-kaaf-cyanLight text-xs font-bold">2–3 أسبوعيًا</span>
+                        </div>
+                        <p class="text-xs text-gray-300">فيديوهات قصيرة كروية، استعراض المنتجات، تحديات كرة القدم، سرد قصص النوستالجيا، والصيغ الرائجة المناسبة.</p>
+                    </div>
+
+                    <!-- Snapchat -->
+                    <div class="p-5 rounded-2xl bg-black/50 border border-yellow-400/35 space-y-3">
+                        <div class="flex items-center justify-between">
+                            <span class="text-base font-black text-white font-ibm">Snapchat</span>
+                            <span class="px-2.5 py-0.5 rounded-full bg-yellow-400/20 text-yellow-300 text-xs font-bold">قصص منتظمة</span>
+                        </div>
+                        <p class="text-xs text-gray-300">قصص يومية وفق تقويم المحتوى، تحديثات المنتجات الجديدة، العروض محدودة المدة، وكواليس العمل.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================================= -->
+        <!-- SECTION 09 — PAID ADVERTISING STRATEGY — META ADS                         -->
+        <!-- ========================================================================= -->
+        <section id="meta-ads" class="reveal-section space-y-8">
+            <div class="space-y-2">
+                <div class="inline-flex items-center gap-2.5">
+                    <span class="px-3 py-1 rounded-full bg-kaaf-blue/35 text-kaaf-cyanLight font-black text-xs border border-kaaf-blueLight/50">09</span>
+                    <span class="text-xs font-bold text-kaaf-cyanLight font-ibm uppercase tracking-wider">META ADS PERFORMANCE STRATEGY</span>
+                </div>
+                <h2 class="text-2xl sm:text-4xl font-black text-white tracking-tight">الإعلانات المدفوعة.. الوصول إلى عشاق كرة القدم وتحويل الاهتمام إلى طلبات</h2>
+            </div>
+
+            <!-- 4 Campaign Types -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+                <div class="glass-navy rounded-3xl p-6 space-y-2.5 border-t-4 border-t-kaaf-cyanLight">
+                    <span class="text-[11px] font-ibm font-black text-kaaf-cyanLight">CAMPAIGN 01 • AWARENESS</span>
+                    <h3 class="text-base font-black text-white">حملات الوعي بالعلامة</h3>
+                    <p class="text-xs text-gray-300 leading-relaxed">تعريف شرائح جديدة من عشاق كرة القدم بعلامة AQ21 والمنتجات المميزة.</p>
+                </div>
+
+                <div class="glass-gold rounded-3xl p-6 space-y-2.5 border-t-4 border-t-kaaf-gold">
+                    <span class="text-[11px] font-ibm font-black text-kaaf-goldLight">CAMPAIGN 02 • PRODUCT SALES</span>
+                    <h3 class="text-base font-black text-white">حملات مبيعات المنتجات</h3>
+                    <p class="text-xs text-gray-200 leading-relaxed">حملات مبيعات مخصصة للمنتجات والقمصان الأكثر جاذبية لزيادة الطلبات.</p>
+                </div>
+
+                <div class="glass-cyan rounded-3xl p-6 space-y-2.5 border-t-4 border-t-kaaf-cyan">
+                    <span class="text-[11px] font-ibm font-black text-kaaf-cyanLight">CAMPAIGN 03 • RETARGETING</span>
+                    <h3 class="text-base font-black text-white">حملات إعادة الاستهداف</h3>
+                    <p class="text-xs text-gray-300 leading-relaxed">إعادة استهداف زوار المتجر، مشاهدي المنتجات، المتفاعلين مع الحسابات، ومن أضافوا منتجات للسلة (عند توفر التتبع).</p>
+                </div>
+
+                <div class="glass-navy rounded-3xl p-6 space-y-2.5 border-t-4 border-t-emerald-400">
+                    <span class="text-[11px] font-ibm font-black text-emerald-300">CAMPAIGN 04 • SEASONAL</span>
+                    <h3 class="text-base font-black text-white">الحملات الموسمية</h3>
+                    <p class="text-xs text-gray-300 leading-relaxed">استغلال المناسبات الرياضية، البطولات الكبرى، المواسم الكروية، المناسبات التجارية، وعروض نهاية العام.</p>
+                </div>
+            </div>
+
+            <!-- Targeting & Optimization Split -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                <!-- Audience Targeting -->
+                <div class="glass-navy rounded-3xl p-6 sm:p-8 space-y-4">
+                    <h3 class="text-lg font-black text-white border-b border-white/10 pb-3 flex items-center gap-2">
+                        <i class="fa-solid fa-crosshairs text-kaaf-cyanLight"></i>
+                        <span>شرائح الاستهداف الإعلاني (Audience Targeting)</span>
+                    </h3>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs sm:text-sm text-gray-200">
+                        <div class="p-3 rounded-xl bg-black/45 border border-white/10">• عشاق كرة القدم.</div>
+                        <div class="p-3 rounded-xl bg-black/45 border border-white/10">• المهتمون بالأندية والمنتخبات.</div>
+                        <div class="p-3 rounded-xl bg-black/45 border border-white/10">• جمهور القمصان الرياضية.</div>
+                        <div class="p-3 rounded-xl bg-black/45 border border-white/10">• المهتمون بالمنتجات الكلاسيكية.</div>
+                        <div class="p-3 rounded-xl bg-black/45 border border-white/10">• المتسوقون عبر الإنترنت.</div>
+                        <div class="p-3 rounded-xl bg-black/45 border border-white/10">• الجماهير المشابهة للعملاء الحاليين (عند توفر بيانات كافية).</div>
+                    </div>
+                </div>
+
+                <!-- Advertising Optimization -->
+                <div class="glass-gold rounded-3xl p-6 sm:p-8 space-y-4">
+                    <h3 class="text-lg font-black text-white border-b border-kaaf-gold/30 pb-3 flex items-center gap-2">
+                        <i class="fa-solid fa-sliders text-kaaf-gold"></i>
+                        <span>تحسين الحملات الإعلانية (Advertising Optimization)</span>
+                    </h3>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs sm:text-sm text-gray-200">
+                        <div class="p-3 rounded-xl bg-black/45 border border-white/10">• اختبار أكثر من تصميم إعلاني.</div>
+                        <div class="p-3 rounded-xl bg-black/45 border border-white/10">• اختبار رسائل تسويقية مختلفة.</div>
+                        <div class="p-3 rounded-xl bg-black/45 border border-white/10">• تحليل تكلفة الزيارة والتحويل.</div>
+                        <div class="p-3 rounded-xl bg-black/45 border border-white/10">• استبعاد الجماهير غير المناسبة.</div>
+                        <div class="p-3 rounded-xl bg-black/45 border border-white/10">• تحسين الحملات حسب المنتجات.</div>
+                        <div class="p-3 rounded-xl bg-black/45 border border-white/10">• متابعة ROAS (عند توفر بيانات المبيعات والتتبع الصحيح).</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Important Note: Media Spend Excluded -->
+            <div class="p-4 sm:p-5 rounded-2xl bg-kaaf-gold/15 border border-kaaf-gold/50 flex items-start gap-3 text-xs sm:text-sm text-gray-100">
+                <i class="fa-solid fa-circle-exclamation text-kaaf-gold text-lg mt-0.5 shrink-0"></i>
+                <span>
+                    <strong class="text-kaaf-goldLight">تنويه مهم:</strong> ميزانية الإعلانات المدفوعة للمنصات غير مشمولة في قيمة باقات KAAF، ويتم تحديدها واعتمادها بشكل مستقل وفق أهداف الحملات.
+                </span>
+            </div>
+        </section>
+
+        <!-- ========================================================================= -->
+        <!-- SECTION 10 & 11 — SEO STRATEGY & E-COMMERCE CONVERSION OPTIMIZATION       -->
+        <!-- ========================================================================= -->
+        <section id="seo-cro" class="reveal-section space-y-12">
+            <!-- Section 10: SEO Strategy -->
+            <div class="space-y-6">
+                <div class="space-y-2">
+                    <div class="inline-flex items-center gap-2.5">
+                        <span class="px-3 py-1 rounded-full bg-kaaf-cyan/30 text-kaaf-cyanLight font-black text-xs border border-kaaf-cyan/50">10</span>
+                        <span class="text-xs font-bold text-kaaf-cyanLight font-ibm uppercase tracking-wider">SEARCH ENGINE OPTIMIZATION (SEO)</span>
+                    </div>
+                    <h2 class="text-2xl sm:text-4xl font-black text-white tracking-tight">الظهور في نتائج البحث.. فرصة مستمرة لجذب عملاء جدد</h2>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                    <!-- Technical & On-Page SEO (5 Cols) -->
+                    <div class="lg:col-span-5 glass-navy rounded-3xl p-6 space-y-3.5">
+                        <h3 class="text-base font-black text-white border-b border-white/10 pb-2.5">التحسين التقني والداخلي (Technical &amp; On-Page SEO)</h3>
+                        <ul class="space-y-2 text-xs sm:text-sm text-gray-200">
+                            <li>• تحسين <span class="font-ibm text-white font-bold">Meta Titles &amp; Meta Descriptions</span>.</li>
+                            <li>• تنظيم عناوين الصفحات وتحسين وصف المنتجات والتصنيفات.</li>
+                            <li>• تحسين الصور والنصوص البديلة <span class="font-ibm text-white font-bold">(Alt Text)</span>.</li>
+                            <li>• تحسين الروابط الداخلية ومراجعة فهرسة الصفحات.</li>
+                        </ul>
+                    </div>
+
+                    <!-- Suggested Keyword Themes (4 Cols) -->
+                    <div class="lg:col-span-4 glass-gold rounded-3xl p-6 space-y-3.5">
+                        <h3 class="text-base font-black text-white border-b border-kaaf-gold/30 pb-2.5">محاور الكلمات المفتاحية المقترحة</h3>
+                        <div class="flex flex-wrap gap-2 text-xs">
+                            <span class="px-3 py-1.5 rounded-xl bg-black/55 border border-kaaf-gold/30 text-kaaf-goldLight font-bold">قمصان كرة القدم الكلاسيكية</span>
+                            <span class="px-3 py-1.5 rounded-xl bg-black/55 border border-white/15 text-white">تيشيرتات المنتخبات</span>
+                            <span class="px-3 py-1.5 rounded-xl bg-black/55 border border-white/15 text-white">قمصان الأندية القديمة</span>
+                            <span class="px-3 py-1.5 rounded-xl bg-black/55 border border-white/15 text-white">أطقم كرة القدم</span>
+                            <span class="px-3 py-1.5 rounded-xl bg-black/55 border border-white/15 text-white">ملابس رياضية لعشاق كرة القدم</span>
+                            <span class="px-3 py-1.5 rounded-xl bg-black/55 border border-white/15 text-white">قمصان كرة قدم تاريخية</span>
+                        </div>
+                    </div>
+
+                    <!-- Content SEO (3 Cols) -->
+                    <div class="lg:col-span-3 glass-cyan rounded-3xl p-6 space-y-3.5">
+                        <h3 class="text-base font-black text-white border-b border-white/10 pb-2.5">محتوى SEO &amp; GEO</h3>
+                        <ul class="space-y-2 text-xs text-gray-200">
+                            <li>• كتابة محتوى عن تاريخ القمصان الكلاسيكية.</li>
+                            <li>• مقالات عن المنتخبات والأندية وأبرز التصاميم الكروية.</li>
+                            <li>• صفحات وصفية غنية للفئات والمنتجات.</li>
+                            <li>• <strong class="text-kaaf-goldLight">GEO (Generative Engine Optimization):</strong> تهيئة وصف المنتجات والبيانات الدلالية لزيادة فرص ظهور المتجر والاستشهاد بمنتجاته في محركات وأدوات البحث المدعومة بالذكاء الاصطناعي.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <p class="text-xs text-gray-400">
+                    * يُعد تحسين محركات البحث (SEO) والظهور في محركات الذكاء الاصطناعي (GEO) قناة نمو طويلة المدى؛ ويعتمد التحسن في الترتيب والزيارات العضوية على مستوى المنافسة، وحالة المتجر التقنية، ومدة التنفيذ.
+                </p>
+            </div>
+
+            <!-- Section 11: E-commerce Conversion Optimization -->
+            <div class="space-y-6">
+                <div class="space-y-2">
+                    <div class="inline-flex items-center gap-2.5">
+                        <span class="px-3 py-1 rounded-full bg-kaaf-gold/25 text-kaaf-goldLight font-black text-xs border border-kaaf-gold/50">11</span>
+                        <span class="text-xs font-bold text-kaaf-goldLight font-ibm uppercase tracking-wider">E-COMMERCE CONVERSION OPTIMIZATION (CRO)</span>
+                    </div>
+                    <h2 class="text-2xl sm:text-4xl font-black text-white tracking-tight">لا يكفي أن يدخل العميل المتجر.. يجب أن يجد سببًا للشراء</h2>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-4">
+                    <!-- 01 -->
+                    <div class="glass-navy rounded-3xl p-5 space-y-2.5 border-t-4 border-t-kaaf-cyanLight">
+                        <span class="text-[11px] font-ibm font-black text-kaaf-cyanLight">01 • HOMEPAGE</span>
+                        <h3 class="text-sm font-black text-white">تحسين الصفحة الرئيسية</h3>
+                        <ul class="space-y-1.5 text-xs text-gray-300">
+                            <li>• إبراز المنتجات الأكثر تميزًا.</li>
+                            <li>• إضافة بنرات واضحة للعروض.</li>
+                            <li>• عرض التصنيفات الرئيسية بوضوح.</li>
+                            <li>• تسليط الضوء على المنتجات الجديدة.</li>
+                        </ul>
+                    </div>
+
+                    <!-- 02 -->
+                    <div class="glass-navy rounded-3xl p-5 space-y-2.5 border-t-4 border-t-kaaf-blueLight">
+                        <span class="text-[11px] font-ibm font-black text-kaaf-cyanLight">02 • PRODUCT PAGE</span>
+                        <h3 class="text-sm font-black text-white">تحسين صفحة المنتج</h3>
+                        <ul class="space-y-1.5 text-xs text-gray-300">
+                            <li>• صور واضحة ومتعددة الزوايا.</li>
+                            <li>• وصف احترافي ومعلومات المقاسات.</li>
+                            <li>• إبراز السعر والعروض بوضوح.</li>
+                            <li>• توضيح سياسة الشحن والاستبدال.</li>
+                        </ul>
+                    </div>
+
+                    <!-- 03 -->
+                    <div class="glass-gold rounded-3xl p-5 space-y-2.5 border-t-4 border-t-kaaf-gold">
+                        <span class="text-[11px] font-ibm font-black text-kaaf-goldLight">03 • TRUST BUILDING</span>
+                        <h3 class="text-sm font-black text-white">بناء الثقة والموثوقية</h3>
+                        <ul class="space-y-1.5 text-xs text-gray-200">
+                            <li>• إبراز تقييمات العملاء الحقيقية.</li>
+                            <li>• توضيح طرق الدفع والشحن المجاني فوق 300 ريال.</li>
+                            <li>• إظهار سياسات الاسترجاع والاستبدال.</li>
+                            <li>• تسهيل الوصول لبيانات التواصل.</li>
+                        </ul>
+                    </div>
+
+                    <!-- 04 -->
+                    <div class="glass-emerald rounded-3xl p-5 space-y-2.5 border-t-4 border-t-emerald-400">
+                        <span class="text-[11px] font-ibm font-black text-emerald-300">04 • HIGHER AOV</span>
+                        <h3 class="text-sm font-black text-white">رفع متوسط قيمة السلة</h3>
+                        <ul class="space-y-1.5 text-xs text-gray-200">
+                            <li>• اقتراح منتجات مكملة.</li>
+                            <li>• تقديم عروض حزم وخصومات شراء أكثر من قطعة.</li>
+                            <li>• استغلال حد الشحن المجاني (300 ريال) لتحفيز زيادة السلة.</li>
+                        </ul>
+                    </div>
+
+                    <!-- 05 -->
+                    <div class="glass-cyan rounded-3xl p-5 space-y-2.5 border-t-4 border-t-kaaf-cyan">
+                        <span class="text-[11px] font-ibm font-black text-kaaf-cyanLight">05 • CHECKOUT</span>
+                        <h3 class="text-sm font-black text-white">تسهيل إتمام الطلب</h3>
+                        <ul class="space-y-1.5 text-xs text-gray-300">
+                            <li>• تقليل خطوات الشراء.</li>
+                            <li>• تسهيل الوصول إلى خيارات الدفع.</li>
+                            <li>• توضيح رسوم الشحن.</li>
+                            <li>• تحسين تجربة الهاتف المحمول.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <p class="text-xs text-gray-400">
+                    * تمثل هذه النقاط توصيات عملية لتحسين تجربة التحويل؛ ويتم تقييم أي تطوير برمجي يتجاوز إمكانيات باقة أو قالب سلة الحالي بشكل مستقل.
+                </p>
+            </div>
+        </section>
+
+        <!-- ========================================================================= -->
+        <!-- SECTION 12 — INFLUENCER & COLLABORATION OPPORTUNITIES                     -->
+        <!-- ========================================================================= -->
+        <section id="influencers" class="reveal-section space-y-6">
+            <div class="space-y-2">
+                <div class="inline-flex items-center gap-2.5">
+                    <span class="px-3 py-1 rounded-full bg-kaaf-purple/30 text-kaaf-purpleLight font-black text-xs border border-kaaf-purple/50">12</span>
+                    <span class="text-xs font-bold text-kaaf-purpleLight font-ibm uppercase tracking-wider">OPTIONAL GROWTH CHANNEL • INFLUENCERS</span>
+                </div>
+                <h2 class="text-2xl sm:text-4xl font-black text-white tracking-tight">من مجتمع كرة القدم.. إلى سفراء للعلامة التجارية</h2>
+            </div>
+
+            <div class="glass-navy rounded-[32px] p-6 sm:p-9 shadow-web-card space-y-6">
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                    <div class="p-5 rounded-2xl bg-black/50 border border-white/10 space-y-3">
+                        <h3 class="text-base font-black text-kaaf-goldLight">الفئات المقترحة للتعاون</h3>
+                        <ul class="space-y-2 text-xs sm:text-sm text-gray-200">
+                            <li>• صناع المحتوى الرياضي.</li>
+                            <li>• حسابات القمصان الكلاسيكية.</li>
+                            <li>• مراجعو المنتجات الرياضية.</li>
+                            <li>• صناع المحتوى الكروي والترفيهي.</li>
+                            <li>• شخصيات تهتم بتاريخ الأندية والمنتخبات.</li>
+                        </ul>
+                    </div>
+
+                    <div class="p-5 rounded-2xl bg-black/50 border border-white/10 space-y-3">
+                        <h3 class="text-base font-black text-kaaf-cyanLight">أفكار الحملات والتعاون</h3>
+                        <div class="flex flex-wrap gap-2 text-xs">
+                            <span class="px-3 py-1.5 rounded-xl bg-kaaf-cardBg border border-white/10 text-white font-bold font-ibm">Unboxing</span>
+                            <span class="px-3 py-1.5 rounded-xl bg-kaaf-cardBg border border-white/10 text-white font-bold font-ibm">Product Reviews</span>
+                            <span class="px-3 py-1.5 rounded-xl bg-kaaf-cardBg border border-white/10 text-white font-bold">مقارنات القمصان الكلاسيكية</span>
+                            <span class="px-3 py-1.5 rounded-xl bg-kaaf-cardBg border border-white/10 text-white font-bold">محتوى النوستالجيا الكروية</span>
+                            <span class="px-3 py-1.5 rounded-xl bg-kaaf-cardBg border border-white/10 text-white font-bold">تعاونات قائمة على الإهداء</span>
+                            <span class="px-3 py-1.5 rounded-xl bg-kaaf-cardBg border border-white/10 text-white font-bold">أكواد خصم وحملات تسويق بالعمولة عند الاتفاق</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="p-4 rounded-2xl bg-black/60 border border-kaaf-purple/40 text-xs sm:text-sm text-gray-200 flex items-center gap-3">
+                    <i class="fa-solid fa-circle-info text-kaaf-purpleLight text-base shrink-0"></i>
+                    <span>يُطرح التسويق عبر المؤثرين كفرصة توسع اختيارية داعمة للعلامة التجارية، ولا يُعد ضمن البنود المضمونة في الباقة الأساسية ما لم يتم التعاقد عليه بشكل مستقل.</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================================= -->
+        <!-- SECTION 13 & 14 — THREE-MONTH & SIX-MONTH EXECUTION ROADMAPS              -->
+        <!-- ========================================================================= -->
+        <section id="roadmaps" class="reveal-section space-y-12">
+            <!-- Section 13: Three-Month Execution Roadmap -->
+            <div class="space-y-6">
+                <div class="space-y-2">
+                    <div class="inline-flex items-center gap-2.5">
+                        <span class="px-3 py-1 rounded-full bg-kaaf-cyan/30 text-kaaf-cyanLight font-black text-xs border border-kaaf-cyan/50">13</span>
+                        <span class="text-xs font-bold text-kaaf-cyanLight font-ibm uppercase tracking-wider">THREE-MONTH EXECUTION ROADMAP</span>
+                    </div>
+                    <h2 class="text-2xl sm:text-4xl font-black text-white tracking-tight">خطة أول 90 يومًا.. تأسيس وتحسين ثم نمو</h2>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                    <!-- Month 01 -->
+                    <div class="glass-navy rounded-3xl p-6 sm:p-7 space-y-4 border-t-4 border-t-kaaf-cyanLight shadow-web-card">
+                        <div class="border-b border-white/10 pb-3">
+                            <span class="text-xs font-ibm font-black text-kaaf-cyanLight">MONTH 01 • FOUNDATION &amp; PREPARATION</span>
+                            <h3 class="text-lg font-black text-white mt-0.5">الشهر الأول — التأسيس والتحضير</h3>
+                            <p class="text-xs text-kaaf-goldLight mt-1">الهدف: تهيئة الأساس التسويقي وتحسين جاهزية المتجر.</p>
+                        </div>
+                        <div class="space-y-2 text-xs text-gray-300">
+                            <div><strong class="text-white">التواصل الاجتماعي:</strong> مراجعة الهوية، وضع استراتيجية المحتوى، إعداد Content Calendar، تجهيز التصاميم والمحتوى، وتطوير أسلوب عرض المنتجات.</div>
+                            <div><strong class="text-white">الإعلانات المدفوعة:</strong> مراجعة الحسابات الإعلانية، تجهيز Pixel وConversion Tracking، تقسيم الحملات، إعداد الجمهور، وإطلاق الاختبارات الأولية.</div>
+                            <div><strong class="text-white">SEO والمتجر:</strong> مراجعة صفحات المنتجات، تحسين العناوين والأوصاف، تحديد أهم مشكلات تجربة المستخدم، وتقديم توصيات تحسين المتجر.</div>
+                        </div>
+                    </div>
+
+                    <!-- Month 02 -->
+                    <div class="glass-cyan rounded-3xl p-6 sm:p-7 space-y-4 border-t-4 border-t-kaaf-blueLight shadow-web-card">
+                        <div class="border-b border-white/10 pb-3">
+                            <span class="text-xs font-ibm font-black text-kaaf-cyanLight">MONTH 02 • ACTIVATION &amp; GROWTH</span>
+                            <h3 class="text-lg font-black text-white mt-0.5">الشهر الثاني — التفعيل والنمو</h3>
+                            <p class="text-xs text-kaaf-goldLight mt-1">الهدف: زيادة الوصول وتحسين التفاعل وجذب زيارات مؤهلة.</p>
+                        </div>
+                        <div class="space-y-2 text-xs text-gray-300">
+                            <div><strong class="text-white">التواصل الاجتماعي:</strong> تكثيف المحتوى المرئي، إطلاق محتوى كرة القدم الكلاسيكية، نشر Reels وTikTok، استخدام المحتوى التفاعلي، وإبراز المنتجات المميزة.</div>
+                            <div><strong class="text-white">الإعلانات المدفوعة:</strong> تحليل نتائج الاختبارات، تحسين الجماهير، اختبار الإعلانات، إطلاق حملات مبيعات، وبدء إعادة الاستهداف عند توفر بيانات كافية.</div>
+                            <div><strong class="text-white">SEO:</strong> استكمال تحسين المنتجات والتصنيفات، إضافة محتوى SEO، وتحسين الربط الداخلي.</div>
+                        </div>
+                    </div>
+
+                    <!-- Month 03 -->
+                    <div class="glass-gold rounded-3xl p-6 sm:p-7 space-y-4 border-t-4 border-t-kaaf-gold shadow-web-card">
+                        <div class="border-b border-kaaf-gold/30 pb-3">
+                            <span class="text-xs font-ibm font-black text-kaaf-goldLight">MONTH 03 • OPTIMIZATION &amp; CONVERSION</span>
+                            <h3 class="text-lg font-black text-white mt-0.5">الشهر الثالث — التحسين والتحويل</h3>
+                            <p class="text-xs text-kaaf-goldLight mt-1">الهدف: تحسين كفاءة التسويق والتركيز على الفرص الأفضل.</p>
+                        </div>
+                        <div class="space-y-2 text-xs text-gray-200">
+                            <div><strong class="text-white">التواصل الاجتماعي:</strong> التركيز على أفضل أنواع المحتوى، إبراز آراء العملاء، تطوير العروض التسويقية، وزيادة المحتوى الداعم لقرار الشراء.</div>
+                            <div><strong class="text-white">الإعلانات المدفوعة:</strong> إعادة توزيع الميزانية حسب الأداء، تحسين تكلفة التحويل، توسيع الحملات الناجحة، وتحسين إعادة الاستهداف.</div>
+                            <div><strong class="text-white">SEO والمتجر:</strong> متابعة نتائج التحسينات، مراجعة أداء الكلمات المستهدفة، متابعة صفحات المنتجات، وتقديم تقرير وتوصيات المرحلة التالية.</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Section 14: Six-Month Execution Roadmap & Comparison -->
+            <div class="space-y-6">
+                <div class="space-y-2">
+                    <div class="inline-flex items-center gap-2.5">
+                        <span class="px-3 py-1 rounded-full bg-kaaf-gold/25 text-kaaf-goldLight font-black text-xs border border-kaaf-gold/50">14</span>
+                        <span class="text-xs font-bold text-kaaf-goldLight font-ibm uppercase tracking-wider">SIX-MONTH SUSTAINABLE GROWTH ROADMAP</span>
+                    </div>
+                    <h2 class="text-2xl sm:text-4xl font-black text-white tracking-tight">من تحسين الأداء إلى بناء نمو تسويقي مستدام خلال 6 أشهر</h2>
+                </div>
+
+                <!-- 4 Stages of 6-Month Plan -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+                    <div class="glass-navy rounded-3xl p-5 space-y-2.5">
+                        <span class="text-xs font-ibm font-black text-kaaf-cyanLight">MONTHS 01–03</span>
+                        <h3 class="text-base font-black text-white">التأسيس والنمو الأولي</h3>
+                        <p class="text-xs text-gray-300 leading-relaxed">تحسين جاهزية المتجر، بناء هوية محتوى واضحة، تشغيل الحملات الإعلانية، تحسين SEO، اختبار الجمهور والمنتجات، وتحسين تجربة الشراء.</p>
+                    </div>
+
+                    <div class="glass-cyan rounded-3xl p-5 space-y-2.5">
+                        <span class="text-xs font-ibm font-black text-kaaf-cyanLight">MONTH 04 • EXPANSION</span>
+                        <h3 class="text-base font-black text-white">التوسع والانتشار</h3>
+                        <p class="text-xs text-gray-300 leading-relaxed">التوسع في الحملات الإعلانية الناجحة، زيادة تنوع المحتوى، تطوير الحملات الموسمية، التركيز على الفئات الأكثر اهتمامًا، واختبار شرائح جديدة.</p>
+                    </div>
+
+                    <div class="glass-gold rounded-3xl p-5 space-y-2.5">
+                        <span class="text-xs font-ibm font-black text-kaaf-goldLight">MONTH 05 • BRAND DEVELOPMENT</span>
+                        <h3 class="text-base font-black text-white">ترسيخ العلامة التجارية</h3>
+                        <p class="text-xs text-gray-200 leading-relaxed">بناء محتوى متخصص حول القمصان الكلاسيكية، زيادة المحتوى التفاعلي، إطلاق تعاونات مناسبة مع المؤثرين عند اعتمادها، وتطوير العروض والباقات والمراجعات.</p>
+                    </div>
+
+                    <div class="glass-emerald rounded-3xl p-5 space-y-2.5">
+                        <span class="text-xs font-ibm font-black text-emerald-300">MONTH 06 • LONG-TERM GROWTH</span>
+                        <h3 class="text-base font-black text-white">التحسين والنمو المستدام</h3>
+                        <p class="text-xs text-gray-200 leading-relaxed">تقييم الأداء خلال 6 أشهر، تحليل أفضل المنتجات والقنوات، تحسين كفاءة الإعلانات، تقييم نمو الزيارات العضوية، وتقديم تقرير شامل وتوصيات المرحلة التالية.</p>
+                    </div>
+                </div>
+
+                <!-- 3 Months vs 6 Months Comparison -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div class="glass-navy rounded-3xl p-6 sm:p-7 space-y-3 border-r-4 border-r-kaaf-cyanLight">
+                        <h4 class="text-lg font-black text-white font-ibm">3 MONTHS — مرحلة التأسيس والاختبار</h4>
+                        <ul class="space-y-1.5 text-xs sm:text-sm text-gray-300">
+                            <li>• تأسيس الحضور التسويقي.</li>
+                            <li>• تحسين المتجر الإلكتروني.</li>
+                            <li>• اختبار الحملات الإعلانية.</li>
+                            <li>• اكتشاف الجمهور والمنتجات الأفضل أداءً.</li>
+                            <li>• بناء قاعدة أولية من البيانات.</li>
+                        </ul>
+                    </div>
+
+                    <div class="glass-gold rounded-3xl p-6 sm:p-7 space-y-3 border-r-4 border-r-kaaf-gold">
+                        <h4 class="text-lg font-black text-kaaf-goldLight font-ibm">6 MONTHS — مرحلة التوسع والنمو التراكمي</h4>
+                        <ul class="space-y-1.5 text-xs sm:text-sm text-gray-100">
+                            <li>• تشمل جميع مكتسبات مرحلة الـ 3 أشهر.</li>
+                            <li>• وقت أطول للتحسين والتوسع.</li>
+                            <li>• تطوير محتوى أكثر تنوعًا وعمقًا.</li>
+                            <li>• اختبار فرص تسويقية إضافية وبناء استمرارية أقوى.</li>
+                            <li>• تقييم أفضل للاتجاهات الموسمية والأداء التراكمي.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================================= -->
+        <!-- SECTION 15 — PERFORMANCE DASHBOARD & KPIs                                 -->
+        <!-- ========================================================================= -->
+        <section id="kpis" class="reveal-section space-y-8">
+            <div class="space-y-2">
+                <div class="inline-flex items-center gap-2.5">
+                    <span class="px-3 py-1 rounded-full bg-kaaf-blue/35 text-kaaf-cyanLight font-black text-xs border border-kaaf-blueLight/50">15</span>
+                    <span class="text-xs font-bold text-kaaf-cyanLight font-ibm uppercase tracking-wider">PERFORMANCE DASHBOARD &amp; KPIs</span>
+                </div>
+                <h2 class="text-2xl sm:text-4xl font-black text-white tracking-tight">كل خطوة قابلة للقياس.. وكل قرار مبني على البيانات</h2>
+                <p class="text-xs sm:text-sm text-gray-300">يتم رصد مؤشرات الأساس (Baseline Metrics) خلال المرحلة الأولى، ثم مقارنة الأداء شهريًا بشفافية كاملة دون اختلاق أرقام أو نسب نمو مضمونة.</p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+                <!-- Social Media KPIs -->
+                <div class="glass-navy rounded-3xl p-6 space-y-3 border-t-4 border-t-pink-400">
+                    <div class="flex items-center justify-between border-b border-white/10 pb-3">
+                        <h3 class="text-base font-black text-white font-ibm">Social Media KPIs</h3>
+                        <i class="fa-solid fa-heart text-pink-400"></i>
+                    </div>
+                    <ul class="space-y-2 text-xs text-gray-200 font-ibm">
+                        <li>• Reach</li>
+                        <li>• Engagement Rate</li>
+                        <li>• Follower Growth</li>
+                        <li>• Video Views</li>
+                        <li>• Content Performance</li>
+                    </ul>
+                </div>
+
+                <!-- Paid Advertising KPIs -->
+                <div class="glass-gold rounded-3xl p-6 space-y-3 border-t-4 border-t-kaaf-gold">
+                    <div class="flex items-center justify-between border-b border-kaaf-gold/30 pb-3">
+                        <h3 class="text-base font-black text-white font-ibm">Paid Advertising KPIs</h3>
+                        <i class="fa-solid fa-bullhorn text-kaaf-gold"></i>
+                    </div>
+                    <ul class="space-y-2 text-xs text-gray-200 font-ibm">
+                        <li>• Impressions &amp; Clicks</li>
+                        <li>• CTR &amp; CPC</li>
+                        <li>• Conversion Rate</li>
+                        <li>• Cost per Purchase</li>
+                        <li>• ROAS</li>
+                    </ul>
+                </div>
+
+                <!-- Website KPIs -->
+                <div class="glass-cyan rounded-3xl p-6 space-y-3 border-t-4 border-t-kaaf-cyanLight">
+                    <div class="flex items-center justify-between border-b border-white/10 pb-3">
+                        <h3 class="text-base font-black text-white font-ibm">Website KPIs</h3>
+                        <i class="fa-solid fa-cart-shopping text-kaaf-cyanLight"></i>
+                    </div>
+                    <ul class="space-y-2 text-xs text-gray-200 font-ibm">
+                        <li>• Sessions &amp; Product Views</li>
+                        <li>• Add-to-Cart</li>
+                        <li>• Checkout Initiated</li>
+                        <li>• Completed Purchases</li>
+                        <li>• Average Order Value</li>
+                    </ul>
+                </div>
+
+                <!-- SEO KPIs -->
+                <div class="glass-emerald rounded-3xl p-6 space-y-3 border-t-4 border-t-emerald-400">
+                    <div class="flex items-center justify-between border-b border-white/10 pb-3">
+                        <h3 class="text-base font-black text-white font-ibm">SEO KPIs</h3>
+                        <i class="fa-solid fa-magnifying-glass-chart text-emerald-300"></i>
+                    </div>
+                    <ul class="space-y-2 text-xs text-gray-200 font-ibm">
+                        <li>• Organic Traffic</li>
+                        <li>• Search Impressions</li>
+                        <li>• Search Clicks</li>
+                        <li>• Keyword Visibility</li>
+                        <li>• Indexed Pages</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================================= -->
+        <!-- SECTION 16 — COMMERCIAL PROPOSAL — PRICING (ONLY SECTION WITH PRICES)     -->
+        <!-- ========================================================================= -->
+        <section id="commercial-offer" class="reveal-section space-y-8">
+            <div class="text-center max-w-3xl mx-auto space-y-2.5">
+                <div class="inline-flex items-center gap-2 px-4 py-1 rounded-full bg-kaaf-gold/25 border border-kaaf-gold/60 text-kaaf-goldLight text-xs font-black">
+                    <i class="fa-solid fa-crown text-kaaf-gold"></i>
+                    <span>16 • COMMERCIAL INVESTMENT PACKAGES</span>
+                </div>
+                <h2 class="text-3xl sm:text-5xl font-black text-white tracking-tight">الاستثمار في نمو AQ21 Store</h2>
+                <p class="text-xs sm:text-sm text-gray-300">اختر الخطة الزمنية المناسبة لتحقيق أهداف النمو والتوسع لمتجر AQ21 Store.</p>
+            </div>
+
+            <!-- Two Package Cards -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+                <!-- OPTION 01 — THREE-MONTH GROWTH PLAN (5 Cols) -->
+                <div class="lg:col-span-5 glass-navy rounded-[32px] p-8 sm:p-10 flex flex-col justify-between space-y-6 shadow-web-card border-t-4 border-t-kaaf-cyanLight">
+                    <div class="space-y-4">
+                        <div class="flex items-center justify-between">
+                            <span class="text-xs font-ibm font-black text-kaaf-cyanLight uppercase tracking-wider">OPTION 01</span>
+                            <span class="px-3 py-1 rounded-full bg-kaaf-blue/40 text-kaaf-cyanLight text-xs font-bold border border-kaaf-blueLight/40 font-ibm">Duration: 3 Months</span>
+                        </div>
+                        <h3 class="text-2xl font-black text-white font-ibm">THREE-MONTH GROWTH PLAN</h3>
+                        <p class="text-xs sm:text-sm text-gray-300 leading-relaxed">
+                            تشمل باقة إدارة وتنفيذ التسويق الرقمي المتفق عليها لمدة 3 أشهر:
+                        </p>
+                        <ul class="space-y-2 text-xs sm:text-sm text-gray-200 font-ibm">
+                            <li class="flex items-center gap-2"><i class="fa-solid fa-check text-kaaf-cyanLight"></i><span>Social Media Management</span></li>
+                            <li class="flex items-center gap-2"><i class="fa-solid fa-check text-kaaf-cyanLight"></i><span>Content Strategy &amp; Planning</span></li>
+                            <li class="flex items-center gap-2"><i class="fa-solid fa-check text-kaaf-cyanLight"></i><span>Creative Content</span></li>
+                            <li class="flex items-center gap-2"><i class="fa-solid fa-check text-kaaf-cyanLight"></i><span>Meta Ads Management</span></li>
+                            <li class="flex items-center gap-2"><i class="fa-solid fa-check text-kaaf-cyanLight"></i><span>SEO Improvements</span></li>
+                            <li class="flex items-center gap-2"><i class="fa-solid fa-check text-kaaf-cyanLight"></i><span>E-commerce Conversion Recommendations</span></li>
+                            <li class="flex items-center gap-2"><i class="fa-solid fa-check text-kaaf-cyanLight"></i><span>Monthly Performance Reports</span></li>
+                        </ul>
+                    </div>
+
+                    <div class="pt-6 border-t border-white/10 space-y-4">
+                        <div>
+                            <span class="text-xs text-gray-400 block mb-1 font-ibm">TOTAL INVESTMENT (3 MONTHS)</span>
+                            <div class="text-4xl font-black text-white font-ibm">
+                                15,000 <span class="text-xl text-kaaf-cyanLight">SAR</span>
+                            </div>
+                            <span class="text-xs text-gray-300 font-ibm block mt-0.5">Fifteen Thousand Saudi Riyals</span>
+                        </div>
+                        <a href="#closing" class="w-full inline-flex items-center justify-center gap-2 py-3.5 px-6 rounded-2xl bg-kaaf-blue/50 border border-kaaf-cyanLight/50 text-white font-black text-xs sm:text-sm hover:bg-kaaf-blue transition">
+                            <span>اختيار خطة 3 أشهر</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- OPTION 02 — SIX-MONTH GROWTH PLAN (RECOMMENDED - 7 Cols) -->
+                <div class="lg:col-span-7 relative overflow-hidden rounded-[32px] p-8 sm:p-11 bg-gradient-to-br from-kaaf-cardBg via-kaaf-slate to-[#1B1405] border-2 border-kaaf-gold shadow-glow-gold flex flex-col justify-between space-y-6">
+                    <div class="kaaf-gold-ribbon absolute top-0 left-0 right-0"></div>
+
+                    <div class="space-y-5">
+                        <!-- Recommended Badge -->
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <span class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-kaaf-gold/25 border border-kaaf-gold text-kaaf-goldLight text-xs font-black font-ibm">
+                                <i class="fa-solid fa-crown text-kaaf-gold"></i>
+                                <span>OPTION 02 — RECOMMENDED PLAN</span>
+                            </span>
+                            <span class="px-3 py-1 rounded-full bg-kaaf-gold/20 text-kaaf-goldLight text-xs font-bold border border-kaaf-gold/40 font-ibm">Duration: 6 Months</span>
+                        </div>
+
+                        <div class="space-y-1.5">
+                            <h3 class="text-2xl sm:text-3xl font-black text-white font-ibm">SIX-MONTH GROWTH PLAN</h3>
+                            <p class="text-xs sm:text-sm text-gray-200 leading-relaxed">
+                                تشمل نفس نطاق الخدمات الأساسية ممتدًا على مدار ستة أشهر، مما يتيح مساحة زمنية أوسع للتحسين المستمر، والتوسع، والاختبار، وبناء نمو مستدام للعلامة التجارية.
+                            </p>
+                        </div>
+
+                        <!-- Price Box -->
+                        <div class="p-6 rounded-3xl bg-black/85 border-2 border-kaaf-gold/75 text-center space-y-1.5">
+                            <span class="text-xs text-kaaf-goldLight block font-ibm uppercase tracking-wider">TOTAL INVESTMENT (6 MONTHS)</span>
+                            <div class="text-4xl sm:text-6xl font-black text-transparent bg-clip-text bg-gradient-to-r from-kaaf-goldLight via-yellow-200 to-kaaf-gold font-ibm tracking-tight">
+                                25,000 <span class="text-2xl sm:text-3xl text-kaaf-gold">SAR</span>
+                            </div>
+                            <div class="text-xs sm:text-sm font-bold text-kaaf-goldLight font-ibm">
+                                Twenty-Five Thousand Saudi Riyals
+                            </div>
+                        </div>
+
+                        <!-- Recommendation Explanation -->
+                        <div class="p-4 rounded-2xl bg-kaaf-gold/15 border border-kaaf-gold/45 flex items-start gap-3">
+                            <i class="fa-solid fa-award text-kaaf-gold text-lg mt-0.5 shrink-0"></i>
+                            <p class="text-xs sm:text-sm text-white leading-relaxed font-semibold">
+                                "نوصي بالخطة الممتدة لمدة 6 أشهر لأنها تمنح العلامة التجارية وقتًا أكبر لبناء حضور تسويقي واضح، واختبار الحملات، وتحليل سلوك العملاء، وتحسين النتائج بصورة تراكمية."
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="pt-2">
+                        <a href="#closing" class="w-full inline-flex items-center justify-center gap-3 py-4 px-8 rounded-2xl bg-gradient-to-r from-kaaf-gold via-amber-400 to-kaaf-goldLight hover:brightness-110 text-kaaf-navy font-black text-sm sm:text-base shadow-glow-gold transition-transform hover:-translate-y-0.5">
+                            <span>اعتماد خطة الـ 6 أشهر الموصى بها</span>
+                            <i class="fa-solid fa-arrow-left text-xs"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Important Commercial Notes -->
+            <div class="glass-navy rounded-3xl p-6 sm:p-8 space-y-3 border border-kaaf-border">
+                <h4 class="text-base font-black text-kaaf-goldLight flex items-center gap-2">
+                    <i class="fa-solid fa-circle-info text-kaaf-gold"></i>
+                    <span>ملاحظات تجارية مهمة (Commercial Notes)</span>
+                </h4>
+                <ul class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs sm:text-sm text-gray-200">
+                    <li class="p-3.5 rounded-2xl bg-black/50 border border-white/10">• ميزانية الإعلانات المدفوعة للمنصات غير مشمولة في أي من الباقتين، ويتم تحديدها واعتمادها بشكل مستقل وفق أهداف الحملات وموافقة العميل.</li>
+                    <li class="p-3.5 rounded-2xl bg-black/50 border border-white/10">• لا تشمل الباقات أتعاب المؤثرين، أو إهداء المنتجات، أو التصوير الفوتوغرافي الاحترافي، أو تكاليف الإنتاج الخارجي ما لم يُتفق عليها صراحةً.</li>
+                    <li class="md:col-span-2 p-3.5 rounded-2xl bg-black/50 border border-white/10">• يتم تسعير أي تطوير برمجي للموقع أو خدمات مدفوعة من أطراف ثالثة خارج نطاق العمل المحدد بشكل مستقل.</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- ========================================================================= -->
+        <!-- SECTION 17 — CLOSING SECTION                                              -->
+        <!-- ========================================================================= -->
+        <section id="closing" class="reveal-section relative rounded-[32px] overflow-hidden p-8 sm:p-16 bg-gradient-to-br from-kaaf-cardBg via-kaaf-slate to-kaaf-navyDeep border border-kaaf-gold/50 text-center space-y-8 shadow-web-card">
+            <div class="kaaf-gold-ribbon absolute top-0 left-0 right-0"></div>
+
+            <!-- Dual Brand Logos -->
+            <div class="flex items-center justify-center gap-5">
+                <div class="w-16 h-16 rounded-2xl overflow-hidden border-2 border-kaaf-gold shadow-glow-gold p-0.5 bg-black">
+                    <img src="https://i.ibb.co/qLQcG9vr/Whats-App-Image-2026-08-26-at-11-29-58.jpg" alt="KAAF Group" class="w-full h-full object-cover rounded-xl">
+                </div>
+                <span class="text-kaaf-gold text-xl font-black"><i class="fa-solid fa-handshake"></i></span>
+                <div class="w-16 h-16 rounded-2xl overflow-hidden border-2 border-kaaf-gold shadow-glow-gold bg-black">
+                    <img src="https://i.ibb.co/mC2rdm02/12.jpg" alt="AQ21 Store Logo" class="w-full h-full object-cover">
+                </div>
+            </div>
+
+            <div class="max-w-3xl mx-auto space-y-4">
+                <h2 class="text-3xl sm:text-5xl font-black text-white leading-tight">
+                    الخطوة القادمة نحو علامة رياضية أكثر حضورًا وتأثيرًا
+                </h2>
+
+                <p class="text-sm sm:text-base text-gray-200 leading-relaxed max-w-2xl mx-auto font-medium">
+                    نؤمن أن <strong class="font-ibm text-kaaf-goldLight">AQ21 Store</strong> يمتلك فرصة حقيقية لبناء مكانة مميزة في سوق المنتجات الرياضية، من خلال الجمع بين هوية واضحة، ومحتوى يعبر عن شغف كرة القدم، وتجربة تسوق محسنة، وحملات إعلانية تصل إلى الجمهور المناسب.
+                    <br class="hidden sm:inline">
+                    في <strong class="font-ibm text-white">KAAF Group</strong> لا نركز فقط على زيادة الظهور، بل نعمل على بناء منظومة تسويقية متكاملة تدعم نمو العلامة التجارية وتحول الاهتمام إلى فرص شراء قابلة للقياس.
+                </p>
+            </div>
+
+            <!-- CTA Button -->
+            <div class="pt-1">
+                <a href="https://kaafmarketing.sa/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-3 px-9 py-4 rounded-2xl bg-gradient-to-r from-kaaf-gold via-amber-400 to-kaaf-goldLight hover:brightness-110 text-kaaf-navy font-black text-sm sm:text-base shadow-glow-gold transition-transform hover:-translate-y-0.5">
+                    <span>ابدأ رحلة النمو مع KAAF Group</span>
+                    <i class="fa-solid fa-arrow-left text-xs"></i>
+                </a>
+            </div>
+
+            <!-- Presenter & Client Official Cards -->
+            <div class="max-w-3xl mx-auto grid grid-cols-1 sm:grid-cols-2 gap-4 text-right pt-2">
+                <div class="p-5 rounded-2xl bg-black/60 border border-kaaf-gold/40 space-y-1.5">
+                    <div class="text-xs font-bold text-kaaf-goldLight flex items-center gap-2">
+                        <i class="fa-solid fa-building text-kaaf-gold"></i>
+                        <span>مقدم العرض (Presented by)</span>
+                    </div>
+                    <div class="text-base font-black text-white font-ibm">KAAF Group</div>
+                    <p class="text-xs text-gray-300">شركة كاف النمو الإبداعي</p>
+                </div>
+
+                <div class="p-5 rounded-2xl bg-black/60 border border-kaaf-cyan/40 space-y-1.5">
+                    <div class="text-xs font-bold text-kaaf-cyanLight flex items-center gap-2">
+                        <i class="fa-solid fa-futbol text-kaaf-cyanLight"></i>
+                        <span>العميل (Client)</span>
+                    </div>
+                    <div class="text-base font-black text-white font-ibm">AQ21 Store</div>
+                    <p class="text-xs text-gray-300 font-ibm">aq21s.com/ar</p>
+                </div>
+            </div>
+
+            <div class="pt-6 border-t border-white/10 text-xs text-gray-400 flex flex-col sm:flex-row items-center justify-between gap-3">
+                <div>استراتيجية النمو الرقمي والتسويق الإلكتروني • شركة كاف النمو الإبداعي – KAAF Group</div>
+                <div class="font-ibm text-gray-400">AQ21 Store • Digital Growth &amp; E-Commerce Strategy</div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- INTERACTIVE CANVAS & NAVIGATION SCRIPT -->
+    <script>
+        (function() {
+            const canvas = document.getElementById('interactive-bg-canvas');
+            const ctx = canvas.getContext('2d');
+
+            let width, height;
+            let particles = [];
+            const particleCount = 50;
+            const colors = ['#0A4C86', '#06B6D4', '#D4AF37', '#67E8F9', '#F6DF90'];
+
+            let mouse = {
+                x: null,
+                y: null,
+                radius: 150
+            };
+
+            function resize() {
+                width = canvas.width = window.innerWidth;
+                height = canvas.height = window.innerHeight;
+            }
+
+            window.addEventListener('resize', resize);
+            window.addEventListener('mousemove', function(e) {
+                mouse.x = e.clientX;
+                mouse.y = e.clientY;
+            });
+            window.addEventListener('mouseout', function() {
+                mouse.x = null;
+                mouse.y = null;
+            });
+
+            window.addEventListener('touchmove', function(e) {
+                if (e.touches.length > 0) {
+                    mouse.x = e.touches[0].clientX;
+                    mouse.y = e.touches[0].clientY;
+                }
+            }, { passive: true });
+            window.addEventListener('touchend', function() {
+                mouse.x = null;
+                mouse.y = null;
+            });
+
+            class Particle {
+                constructor() {
+                    this.x = Math.random() * width;
+                    this.y = Math.random() * height;
+                    this.vx = (Math.random() - 0.5) * 0.7;
+                    this.vy = (Math.random() - 0.5) * 0.7;
+                    this.radius = Math.random() * 2.4 + 1.3;
+                    this.color = colors[Math.floor(Math.random() * colors.length)];
+                    this.baseAlpha = Math.random() * 0.45 + 0.25;
+                }
+
+                update() {
+                    this.x += this.vx;
+                    this.y += this.vy;
+
+                    if (this.x < 0 || this.x > width) this.vx *= -1;
+                    if (this.y < 0 || this.y > height) this.vy *= -1;
+
+                    if (mouse.x !== null && mouse.y !== null) {
+                        let dx = mouse.x - this.x;
+                        let dy = mouse.y - this.y;
+                        let distance = Math.sqrt(dx * dx + dy * dy);
+                        if (distance < mouse.radius) {
+                            let force = (mouse.radius - distance) / mouse.radius;
+                            let directionX = (dx / distance) * force * 2.6;
+                            let directionY = (dy / distance) * force * 2.6;
+                            this.x -= directionX;
+                            this.y -= directionY;
+                        }
+                    }
+                }
+
+                draw() {
+                    ctx.beginPath();
+                    ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
+                    ctx.fillStyle = this.color;
+                    ctx.globalAlpha = this.baseAlpha;
+                    ctx.fill();
+                }
+            }
+
+            function init() {
+                resize();
+                particles = [];
+                for (let i = 0; i < particleCount; i++) {
+                    particles.push(new Particle());
+                }
+            }
+
+            function connect() {
+                const maxDistance = 145;
+                for (let a = 0; a < particles.length; a++) {
+                    for (let b = a + 1; b < particles.length; b++) {
+                        let dx = particles[a].x - particles[b].x;
+                        let dy = particles[a].y - particles[b].y;
+                        let distance = Math.sqrt(dx * dx + dy * dy);
+
+                        if (distance < maxDistance) {
+                            let opacity = (1 - (distance / maxDistance)) * 0.22;
+                            ctx.beginPath();
+                            ctx.moveTo(particles[a].x, particles[a].y);
+                            ctx.lineTo(particles[b].x, particles[b].y);
+                            ctx.strokeStyle = '#06B6D4';
+                            ctx.globalAlpha = opacity;
+                            ctx.lineWidth = 1;
+                            ctx.stroke();
+                        }
+                    }
+                }
+            }
+
+            function animate() {
+                ctx.clearRect(0, 0, width, height);
+                ctx.globalAlpha = 1;
+
+                for (let i = 0; i < particles.length; i++) {
+                    particles[i].update();
+                    particles[i].draw();
+                }
+                connect();
+
+                requestAnimationFrame(animate);
+            }
+
+            function initInteractions() {
+                const mobileBtn = document.getElementById('mobile-menu-btn');
+                const mobileDrawer = document.getElementById('mobile-nav-drawer');
+                const mobileItems = document.querySelectorAll('.mobile-nav-item');
+
+                if (mobileBtn && mobileDrawer) {
+                    mobileBtn.addEventListener('click', function() {
+                        mobileDrawer.classList.toggle('hidden');
+                    });
+                    mobileItems.forEach(item => {
+                        item.addEventListener('click', function() {
+                            mobileDrawer.classList.add('hidden');
+                        });
+                    });
+                }
+
+                // Active Section Indicator in Sticky Navigation Bar
+                const sections = document.querySelectorAll('main section[id]');
+                const navLinks = document.querySelectorAll('#desktop-nav .nav-link');
+
+                function updateActiveNav() {
+                    let currentId = '';
+                    const scrollPos = window.scrollY + 180;
+                    sections.forEach(section => {
+                        if (scrollPos >= section.offsetTop && scrollPos < section.offsetTop + section.offsetHeight) {
+                            currentId = section.getAttribute('id');
+                        }
+                    });
+                    navLinks.forEach(link => {
+                        link.classList.remove('active');
+                        if (link.getAttribute('href') === '#' + currentId) {
+                            link.classList.add('active');
+                        }
+                    });
+                }
+
+                window.addEventListener('scroll', updateActiveNav, { passive: true });
+                updateActiveNav();
+
+                // Scroll Reveal Observer
+                const revealElements = document.querySelectorAll('.reveal-section');
+                if ('IntersectionObserver' in window) {
+                    const observer = new IntersectionObserver((entries) => {
+                        entries.forEach(entry => {
+                            if (entry.isIntersecting) {
+                                entry.target.classList.add('is-visible');
+                            }
+                        });
+                    }, { threshold: 0.08 });
+                    revealElements.forEach(el => observer.observe(el));
+                } else {
+                    revealElements.forEach(el => el.classList.add('is-visible'));
+                }
+            }
+
+            window.onload = function() {
+                init();
+                animate();
+                initInteractions();
+            };
+        })();
+    </script>
+</body>
+</html>
